@@ -8,8 +8,8 @@
 - 修复 transaction attempt 归属：按 `compaction/start` 的 `compactionId` 识别本次写入，`start+end(error)` 且无 summary 记 `rejected`，不再误报 `needs-reconciliation`。
 - 修复空 hex64 探针、`spanPolicy` 的 `userAdmissionSeq`、auto-tidy 连续拒绝计数、附件 `present/verified` 语义、BlueprintVault commit TOCTOU、superseded 校验范围。
 - 新增 `tests/transaction-attribution.cjs` 与 `tests/release-fixes.cjs`，并接入 Electron 真跑套件。
-- 验证：`npm run typecheck` 通过；Electron 内核套件 **87 pass / 0 fail / 0 skipped**；`verify-dist.cjs` **55/55**；`check.cjs` **16 项全 PASS**；`verify-deployment.cjs` **114/114**；`npm pack --dry-run` **50 entries / 422,451 bytes**。
-- 实际打包：`dsh-external-dsh-forge-context-0.0.9.tgz`，50 entries / 422,451 bytes / shasum `f5c95aedc0b7e431e05ab7682f7d9aed81cacc05`；解包目录运行 `check.cjs` 16 项 PASS，`verify-dist.cjs` 55/55。
+- 验证：`npm run typecheck` 通过；Electron 内核套件 **87 pass / 0 fail / 0 skipped**；`verify-dist.cjs` **55/55**；`check.cjs` **16 项全 PASS**；`verify-deployment.cjs` **114/114**；`npm pack --dry-run` **50 entries / 421,821 bytes**。
+- 实际打包：`dsh-external-dsh-forge-context-0.0.9.tgz`，50 entries / 421,821 bytes / SHA-256 `bdc3fe779af41febe2dd8eeed066520f87e6c4188aa2d2d72460b961cc30e9eb`；解包目录运行 `check.cjs` 16 项 PASS，`verify-dist.cjs` 55/55。
 - 发布边界：内部 tgz；未执行 `npm publish`。宿主需 `dsh-project-forge >= 0.4.1-local.5`（支持 `supersededOpenIssues`）。
 
 ## 本轮 · 0.0.8 二轮审计修复四项（Nova 第二轮：机制内部取舍盲区）· 2026-10-21

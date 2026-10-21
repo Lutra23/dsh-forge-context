@@ -41,7 +41,7 @@
     "tests/audit-tools.cjs": "64ef0c3e7a48eeea862c4bd4fe0d99bf67b1227c2c4085e47f233fe3c05ab2a9",
     "tests/inspect-original-recovery.cjs": "ad88cb4c35e1fbe7dc87136b2ef00eae6e20395e945d3edfcc4bee7d3c4e956e",
     "tests/ui-budget-fixture.cjs": "b2763262f7b4e0f8069f4e089c1b8959cf9ea211602dcdfb575c04ffe018e7ad",
-    "README.md": "61bf1a3bed1660d579c780d70fc2c813a94f6dc2067831d69d0b16b4f22367b7",
+    "README.md": "318dc4ff65f6e9ab0251f71ca2a2faab14417318271ec6f0a819d4ceb4703588",
     "tests/validation-layer.cjs": "4915f7173703f816fe12cd086b514f279e3515a656347ea2cff55de8c31f6da9",
     "tests/user-messages.cjs": "4b3486e86f9c9dcfb2aeb972c91a5fc023d1af194a1d0f5bbccb5e793d02333c",
     "tests/transaction-attribution.cjs": "fc363777d8eaa70856d28bf73bc0661846ea3e1e34d12325e7247aade37404d1",
