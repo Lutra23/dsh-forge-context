@@ -1,0 +1,47 @@
+{
+  "generatedAt": "2026-10-13T05:10:43.844Z",
+  "steps": [
+    {
+      "step": "tools: session gate",
+      "ok": true,
+      "note": "[object Promise]"
+    },
+    {
+      "step": "tools: compact end-to-end",
+      "ok": true,
+      "note": "[object Promise]"
+    }
+  ],
+  "cases": {
+    "tools": {
+      "registered": [
+        "forge_blueprint",
+        "forge_context"
+      ],
+      "sessionGate": "SESSION_NOT_LIVE",
+      "blueprintDocAction": "documents.read"
+    },
+    "e2e": {
+      "candidates": 1,
+      "pinnedRun": "4",
+      "receipt": {
+        "status": "committed",
+        "durability": "confirmed"
+      },
+      "gain": {
+        "reclaimed": 472,
+        "ratio": 0.72
+      }
+    },
+    "rewriteHash": {
+      "agree": true,
+      "prefix": "9323bdcb2856",
+      "crlfSurvived": true
+    },
+    "deployment": {
+      "takeover": true,
+      "prunerDisabled": true,
+      "presetOnlyScope": true
+    }
+  }
+}

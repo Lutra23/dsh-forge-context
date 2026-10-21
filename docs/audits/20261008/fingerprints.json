@@ -1,0 +1,42 @@
+[
+  {
+    "path": "C:\\Users\\szou5\\Desktop\\code\\work\\dsh-forge-context\\dist\\index.js",
+    "sha256": "EA4212DCCF3C3DF84874F341DD92F7FA69921F00A69E6ACC68F3C3D5F1EEC743"
+  },
+  {
+    "path": "C:\\Users\\szou5\\Desktop\\code\\work\\dsh-forge-context\\src\\tools.ts",
+    "sha256": "01898802136D570E042E78409DDE219978FB287387935EB3EA3DF082E2412461"
+  },
+  {
+    "path": "C:\\Users\\szou5\\Desktop\\code\\work\\dsh-forge-context\\src\\summary.ts",
+    "sha256": "719FFEA92E00D273F4A846B9C34D83F8EFBA2F639F7BB4B3C3FCB6219F0FEBC1"
+  },
+  {
+    "path": "C:\\Users\\szou5\\Desktop\\code\\work\\dsh-forge-context\\src\\state\\snapshot.ts",
+    "sha256": "05F576A457C1E7E132B1408A156A751D85D8DE41A829728D096EAA043AC2973E"
+  },
+  {
+    "path": "C:\\Users\\szou5\\Desktop\\code\\work\\dsh-forge-context\\src\\state\\stage.ts",
+    "sha256": "31D3B754C96B853D0F034CB5F1B3984F349374C043BCD64717B5EA3EAA556E0C"
+  },
+  {
+    "path": "C:\\Users\\szou5\\Desktop\\code\\work\\dsh-forge-context\\src\\compaction\\transaction.ts",
+    "sha256": "63F0F24456FD0C7624B8B3176B280E709EB5588B90350CD9EA4D21EE0ADBDB9E"
+  },
+  {
+    "path": "C:\\Users\\szou5\\Desktop\\code\\work\\dsh-forge-context\\src\\blueprints.ts",
+    "sha256": "90A511204E612109213511764D7895A70D132FDA6A314BB09D89CAE05A5C6245"
+  },
+  {
+    "path": "C:\\Users\\szou5\\Desktop\\code\\work\\dsh-forge-context\\src\\panel-service.ts",
+    "sha256": "1518E958158394283D0FEB37AA4F08CF57FC18FEDD372A1DDADA3B47E3FDBAE9"
+  },
+  {
+    "path": "C:\\Users\\szou5\\Desktop\\code\\work\\dsh-project-forge\\lib\\host-tools.cjs",
+    "sha256": "E3BAE325DAF71881D44002339E32F81ECB54984A0ABEB0685D0179AC0142F17E"
+  },
+  {
+    "path": "C:\\Users\\szou5\\Desktop\\code\\work\\dsh-project-forge\\lib\\runtime-api.cjs",
+    "sha256": "FFA8566ABA80AFA6F50079E9F6C95C216673D338D94163CF13B3274E9CECBDEB"
+  }
+]

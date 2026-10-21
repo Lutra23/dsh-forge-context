@@ -1,0 +1,92 @@
+{
+  "generatedAt": "2026-10-08T14:06:54.042Z",
+  "packages": [
+    {
+      "pkg": "dsh-compaction-basic",
+      "total": 1028,
+      "shown": 172
+    },
+    {
+      "pkg": "dsh-compaction-basic",
+      "total": 1028,
+      "shown": 218
+    },
+    {
+      "pkg": "dsh-compaction-basic",
+      "total": 1028,
+      "shown": 230
+    },
+    {
+      "pkg": "dsh-compaction",
+      "total": 176,
+      "shown": 14
+    },
+    {
+      "pkg": "dsh-command-compact",
+      "total": 103,
+      "shown": 103
+    },
+    {
+      "pkg": "dsh-session-checkpoint-policy",
+      "total": 79,
+      "shown": 39
+    }
+  ],
+  "events": [
+    {
+      "dispatch": "waterfall:compaction/summary-error",
+      "packages": [
+        "dsh-compaction-basic"
+      ]
+    }
+  ],
+  "prototype": [
+    {
+      "name": "_registerAutomaticCompaction",
+      "arity": 0,
+      "body": "_registerAutomaticCompaction() {\n\t\tconst { ctx } = this;\n\t\tconst logResult = (result, trigger) => {\n\t\t\tctx.logger.info(`compaction (${trigger}): shadowed ${result.shadowedSeqs.length} surface nodes (seqs ${result.shadowedRange.start}-${result.shadowedRange.end}, ~${result.shadowedTokenCount} tokens)`);\n\t\t};\n\t\tctx.on(\"agent/pre-step\", async ({ agent, signal }, next) => {\n\t\t\tif (!signal.aborted) try {\n\t\t\t\tconst result = await this.compactIfNeeded(agent, \"pressure\", signal);\n\t\t\t\tif (result !== null) logResult(result, \"step pressure\");\n\t\t\t} catch (error) {\n\t\t\t\tif (error instanceof TargetPressureConfigError) {\n\t\t\t\t\tif (this.warnedPressureConfigTargets.has(error.targetKey)) return next();\n\t\t\t\t\tthis.warnedPressureConfigTargets.add(error.targetKey);\n\t\t\t\t}\n\t\t\t\tconst message = error instanceof Error ? error.message : String(error);\n\t\t\t\tctx.logger.warn(`step compaction failed: ${message}; continuing the turn`);\n\t\t\t}\n\t\t\treturn next();\n\t\t});\n\t\tctx.on(\"agent/status\", ({ agent, status }) => {\n\t\t\tif (status === \"idle\") this.overflowRetries.delete(agent);\n\t\t});\n\t\tctx.on(\"session/event\", (session, event) => {\n\t\t\tif (event.type !== \"assistant/message\") return;\n\t\t\tconst agent = this.overflowAgents.get(session);\n\t\t\tif (agent !== void 0) this.overflowRetries.delete(agent);\n\t\t});\n\t\tctx.on(\"agent/request-error\", async ({ agent, failure, signal }, next) => {\n\t\t\tif (failure.code !== CONTEXT_WINDOW_EXCEEDED_CODE || signal.aborted) return next();\n\t\t\tthis.overflowAgents.set(agent.session, agent);\n\t\t\tconst target = routedTarget(agent.session);\n\t\t\tif (target === void 0) return next();\n\t\t\tconst policy = resolveTargetPolicy(this.config, target);\n\t\t\tconst retries = this.overflowRetries.get(agent) ?? 0;\n\t\t\tif (retries >= policy.maxOverflowRetries) return next();\n\t\t\tconst generation = agent.session.surface.replaceGeneration;\n\t\t\tlet result;\n\t\t\ttry {\n\t\t\t\tresult = await this.compactIfNeeded(agent, \"context-overflow\", signal);\n\t\t\t} catch (recoveryError) {\n\t\t\t\tconst message = recoveryError instanceof Error ? recoveryError.message : String(recoveryError);\n\t\t\t\tif (!signal.aborted && agent.session.surface.replaceGeneration > generation) {\n\t\t\t\t\tctx.logger.warn(`context-overflow compaction failed after durable surface progress: ${message}; retrying from the replacement surface`);\n\t\t\t\t\tthis.overflowRetries.set(agent, retries + 1);\n\t\t\t\t\treturn { kind: \"retry\" };\n\t\t\t\t}\n\t\t\t\tctx.logger.warn(`context-overflow compaction failed: ${message}; ${signal.aborted ? \"cancellation prevents retry\" : \"preserving the o\n/* …truncated */"
+    },
+    {
+      "name": "compactIfNeeded",
+      "arity": 3,
+      "body": "async compactIfNeeded(agent, trigger, signal) {\n\t\tconst target = routedTarget(agent.session);\n\t\tif (target === void 0) return null;\n\t\tconst policy = resolveTargetPolicy(this.config, target);\n\t\tconst meter = this.ctx.tokenMeter;\n\t\tlet measurement = meter.measure(agent.session);\n\t\tswitch (trigger) {\n\t\t\tcase \"context-overflow\": break;\n\t\t\tcase \"pressure\": break;\n\t\t\t/* v8 ignore next -- closed-union exhaustiveness guard */\n\t\t\tdefault: assertNever(trigger, \"compaction trigger\");\n\t\t}\n\t\tconst prune = this.ctx.get(\"toolResultPruner\");\n\t\tif (trigger === \"context-overflow\") {\n\t\t\tif (prune !== void 0) {\n\t\t\t\tprune.pruneSession(agent.session);\n\t\t\t\tmeasurement = meter.measure(agent.session);\n\t\t\t}\n\t\t\tconst range = selectCompactableRange(agent.session, measurement, 0);\n\t\t\tif (range === null) return null;\n\t\t\treturn this.compactRegion(range.start, range.end, agent, signal);\n\t\t}\n\t\tconst info = await this.ctx.llm.resolveModelInfo(target.provider, target.model, signal);\n\t\tassertNoActiveCompaction(agent.session, \"automatic pressure compaction\");\n\t\tconst targetKey = `${target.provider}/${target.model}`;\n\t\tif (info.context === void 0) throw new TargetPressureConfigError(targetKey, `compaction-basic: no context capacity for ${targetKey}; configure contextWindow on that adapter model`);\n\t\tconst spec = resolveCompactSpec(policy, info.context.contextWindow, reservedCompletionTokens(agent, info.defaultMaxTokens));\n\t\tif (measurement.totalTokens < spec.thresholdTokens) return null;\n\t\tif (prune !== void 0) {\n\t\t\tprune.pruneSession(agent.session);\n\t\t\tmeasurement = meter.measure(agent.session);\n\t\t}\n\t\tif (measurement.totalTokens < spec.thresholdTokens) return null;\n\t\tlet result = null;\n\t\tfor (let attempt = 0; attempt <= spec.compactionRetries; attempt += 1) {\n\t\t\tconst range = selectCompactableRange(agent.session, measurement, spec.retainTokens);\n\t\t\tif (range === null) {\n\t\t\t\t/* v8 ignore else -- concrete replacement preserves a compactable checkpoint; subclass hooks cannot mutate it. */\n\t\t\t\tif (result === null) return null;\n\t\t\t\t/* v8 ignore next -- paired with the defensive post-success branch above. */\n\t\t\t\tbreak;\n\t\t\t}\n\t\t\tresult = await this.compactRegion(range.start, range.end, agent, signal);\n\t\t\tmeasurement = meter.measure(agent.session);\n\t\t\tif (measurement.totalTokens < spec.thresholdTokens) return result;\n\t\t}\n\t\tthrow new Error(`compaction still above threshold after ${spec.compactionRetries + 1} compaction attempts (${measurement.totalTokens} estimated tokens >= threshold ${spec.thresholdT\n/* …truncated */"
+    },
+    {
+      "name": "compactNow",
+      "arity": 3,
+      "body": "compactNow(agent, signal, sourceCommandId) {\n\t\tsignal.throwIfAborted();\n\t\ttry {\n\t\t\treturn agent.runMaintenance(async (agentSignal) => {\n\t\t\t\tconst operationSignal = AbortSignal.any([agentSignal, signal]);\n\t\t\t\ttry {\n\t\t\t\t\toperationSignal.throwIfAborted();\n\t\t\t\t\tconst range = selectCompactableRange(agent.session, this.ctx.tokenMeter.measure(agent.session), 0);\n\t\t\t\t\tif (range === null) return null;\n\t\t\t\t\treturn await compactSurfaceRegion(this.regionDependencies(), agent.session, range.start, range.end, agent, {\n\t\t\t\t\t\towner: null,\n\t\t\t\t\t\tstability: \"selected-span\",\n\t\t\t\t\t\t...sourceCommandId === void 0 ? {} : { sourceCommandId },\n\t\t\t\t\t\tflush: async () => {\n\t\t\t\t\t\t\tawait this.ctx.sessions.flush(agent.session);\n\t\t\t\t\t\t}\n\t\t\t\t\t}, operationSignal);\n\t\t\t\t} catch (error) {\n\t\t\t\t\tif (agentSignal.aborted && operationSignal.reason === agentSignal.reason) throw new ManualCompactionError(\"cancelled\", \"manual compaction was cancelled\", { cause: error });\n\t\t\t\t\toperationSignal.throwIfAborted();\n\t\t\t\t\tthrow error;\n\t\t\t\t}\n\t\t\t});\n\t\t} catch (error) {\n\t\t\tthrow new ManualCompactionError(\"busy\", \"manual compaction requires an idle agent with no waking queued work\", { cause: error });\n\t\t}\n\t}"
+    },
+    {
+      "name": "compactRegion",
+      "arity": 4,
+      "body": "async compactRegion(start, end, agent, signal) {\n\t\treturn compactSurfaceRegion(this.regionDependencies(), agent.session, start, end, agent, {\n\t\t\towner: \"current-turn\",\n\t\t\tstability: \"whole-surface\"\n\t\t}, signal);\n\t}"
+    },
+    {
+      "name": "constructor",
+      "arity": 1,
+      "body": "class extends CompactionEngine {\n\tstatic inject = [\n\t\t\"llm\",\n\t\t\"tokenMeter\",\n\t\t\"sessions\"\n\t];\n\tstatic Config = z.object({\n\t\tthresholdRatio: thresholdRatioSchema,\n\t\theadroomTokens: headroomTokensSchema,\n\t\tretainRatio: retainRatioSchema,\n\t\tretainTokens: retainTokensSchema,\n\t\tsummarizationProvider: summarizationProviderSchema,\n\t\tsummarizationModel: summarizationModelSchema,\n\t\tmaxTokens: maxTokensSchema,\n\t\tcompactionRetries: compactionRetriesSchema,\n\t\tmaxOverflowRetries: maxOverflowRetriesSchema,\n\t\tmodelPolicies: z.array(modelPolicy),\n\t\tauto: z.boolean()\n\t});\n\t/** Resolved and validated compaction configuration. */\n\tconfig;\n\twarnedPressureConfigTargets = /* @__PURE__ */ new Set();\n\toverflowRetries = /* @__PURE__ */ new WeakMap();\n\toverflowAgents = /* @__PURE__ */ new WeakMap();\n\tconstructor(ctx, config = {}) {\n\t\tsuper(ctx);\n\t\tthis.config = resolveConfig(config);\n\t\tif (this.config.auto) this._registerAutomaticCompaction();\n\t}\n\t/**\n\t* Register automatic between-step pressure and model-request overflow\n\t* recovery. `compactIfNeeded` stays dynamically dispatched so subclass\n\t* overrides are honored at event time.\n\t*/\n\t_registerAutomaticCompaction() {\n\t\tconst { ctx } = this;\n\t\tconst logResult = (result, trigger) => {\n\t\t\tctx.logger.info(`compaction (${trigger}): shadowed ${result.shadowedSeqs.length} surface nodes (seqs ${result.shadowedRange.start}-${result.shadowedRange.end}, ~${result.shadowedTokenCount} tokens)`);\n\t\t};\n\t\tctx.on(\"agent/pre-step\", async ({ agent, signal }, next) => {\n\t\t\tif (!signal.aborted) try {\n\t\t\t\tconst result = await this.compactIfNeeded(agent, \"pressure\", signal);\n\t\t\t\tif (result !== null) logResult(result, \"step pressure\");\n\t\t\t} catch (error) {\n\t\t\t\tif (error instanceof TargetPressureConfigError) {\n\t\t\t\t\tif (this.warnedPressureConfigTargets.has(error.targetKey)) return next();\n\t\t\t\t\tthis.warnedPressureConfigTargets.add(error.targetKey);\n\t\t\t\t}\n\t\t\t\tconst message = error instanceof Error ? error.message : String(error);\n\t\t\t\tctx.logger.warn(`step compaction failed: ${message}; continuing the turn`);\n\t\t\t}\n\t\t\treturn next();\n\t\t});\n\t\tctx.on(\"agent/status\", ({ agent, status }) => {\n\t\t\tif (status === \"idle\") this.overflowRetries.delete(agent);\n\t\t});\n\t\tctx.on(\"session/event\", (session, event) => {\n\t\t\tif (event.type !== \"assistant/message\") return;\n\t\t\tconst agent = this.overflowAgents.get(session);\n\t\t\tif (agent !== void 0) this.overflowRetries.delete(agent);\n\t\t});\n\t\tctx.on(\"agent/request-error\", async ({ agent, failure, signal }, next) => {\n\t\t\tif (failure.c\n/* …truncated */"
+    },
+    {
+      "name": "regionDependencies",
+      "arity": 0,
+      "body": "regionDependencies() {\n\t\treturn {\n\t\t\tmeter: this.ctx.tokenMeter,\n\t\t\tsummarize: (input, owner, abort) => this.summarize(input, owner, abort),\n\t\t\trecover: (error, agent, sourceEventSeqs, signal) => this.ctx.waterfall(\"compaction/summary-error\", {\n\t\t\t\tsession: agent.session,\n\t\t\t\tsourceEventSeqs,\n\t\t\t\terror,\n\t\t\t\t...signal === void 0 ? {} : { signal }\n\t\t\t}, () => false)\n\t\t};\n\t}"
+    },
+    {
+      "name": "summarize",
+      "arity": 3,
+      "body": "async summarize(input, agent, signal) {\n\t\tconst target = conversationTarget(agent);\n\t\tconst config = target === void 0 ? this.config : resolveTargetPolicy(this.config, target);\n\t\treturn summarizeWithLlm(this.ctx, config, input, agent, signal);\n\t}"
+    }
+  ],
+  "statics": [
+    "inject",
+    "Config"
+  ],
+  "basePrototype": [
+    "constructor"
+  ],
+  "baseStatics": [],
+  "manualError": {
+    "arity": 3,
+    "body": "class extends Error {\n\tcode;\n\tname = \"ManualCompactionError\";\n\t/**\n\t* Create one classified compaction failure.\n\t* @param code - stable failure class; `busy` may originate from any compaction entry path.\n\t* @param message - backend diagnostic retained as the Error message.\n\t* @param options - optional original failure.\n\t*/\n\tconstructor(code, message, options) {\n\t\tsuper(message, options);\n\t\tthis.code = code;\n\t}\n}"
+  }
+}

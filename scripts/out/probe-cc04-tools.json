@@ -1,0 +1,775 @@
+{
+  "generatedAt": "2026-10-13T04:41:18.474Z",
+  "steps": [
+    {
+      "step": "services",
+      "ok": true,
+      "note": "sessions=ok sessionProjections=ok tokenMeter=ok compaction=ok"
+    },
+    {
+      "step": "cc04-main: turn/start",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-main: step/start",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-main: system",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-main: U1 closed-stage ask",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-main: A1 closed-stage work",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-main: todo #1 done boundary",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-main: A2 stage wrap-up with injection",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-main: U2 next ask",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-main: A3",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-main: A4",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-main: A5",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-main: A7",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-main: todo #2 doing boundary",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-main: U3 current ask",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-main: memo snapshot",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-main: A6 current answer",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "candidates: list",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "status: report",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-a14-refuse: turn/start",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-a14-refuse: step/start",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-a14-refuse: system",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-a14-refuse: U1 closed-stage ask",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-a14-refuse: A1 closed-stage work",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-a14-refuse: todo #1 done boundary",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-a14-refuse: A2 stage wrap-up with injection",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-a14-refuse: U2 next ask",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-a14-refuse: A3",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-a14-refuse: A4",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-a14-refuse: A5",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-a14-refuse: A7",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-a14-refuse: todo #2 doing boundary",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-a14-refuse: U3 current ask",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-a14-refuse: memo snapshot",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-a14-refuse: A6 current answer",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "a14: refuse requirements-less summary",
+      "ok": true,
+      "note": "[object Promise]"
+    },
+    {
+      "step": "cc04-happy: turn/start",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-happy: step/start",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-happy: system",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-happy: U1 closed-stage ask",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-happy: A1 closed-stage work",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-happy: todo #1 done boundary",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-happy: A2 stage wrap-up with injection",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-happy: U2 next ask",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-happy: A3",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-happy: A4",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-happy: A5",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-happy: A7",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-happy: todo #2 doing boundary",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-happy: U3 current ask",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-happy: memo snapshot",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-happy: A6 current answer",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "happy: compact",
+      "ok": true,
+      "note": "[object Promise]"
+    },
+    {
+      "step": "cc04-a15: turn/start",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-a15: step/start",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-a15: system",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-a15: U1 closed-stage ask",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-a15: A1 closed-stage work",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-a15: todo #1 done boundary",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-a15: A2 stage wrap-up with injection",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-a15: U2 next ask",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-a15: A3",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-a15: A4",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-a15: A5",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-a15: A7",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-a15: todo #2 doing boundary",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-a15: U3 current ask",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-a15: memo snapshot",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-a15: A6 current answer",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "a15: empty summary",
+      "ok": true,
+      "note": "[object Promise]"
+    },
+    {
+      "step": "a15: over-long summary",
+      "ok": true,
+      "note": "[object Promise]"
+    },
+    {
+      "step": "a15: replayed no-gain span",
+      "ok": true,
+      "note": "[object Promise]"
+    },
+    {
+      "step": "cc04-pins: turn/start",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-pins: step/start",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-pins: system",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-pins: U1 closed-stage ask",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-pins: A1 closed-stage work",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-pins: todo #1 done boundary",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-pins: A2 stage wrap-up with injection",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-pins: U2 next ask",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-pins: A3",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-pins: A4",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-pins: A5",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-pins: A7",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-pins: todo #2 doing boundary",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-pins: U3 current ask",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-pins: memo snapshot",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc04-pins: A6 current answer",
+      "ok": true,
+      "note": "[object Object]"
+    }
+  ],
+  "cases": {
+    "candidates": {
+      "snapshotId": "snap:c538b6785ae9e419",
+      "count": 1,
+      "top": {
+        "candidateId": "cand:ae1b2fa3dbc4",
+        "sourceSeqs": [
+          3,
+          4,
+          6
+        ],
+        "classification": "closed-stage",
+        "stageRefs": [
+          {
+            "taskId": 11,
+            "status": "done"
+          }
+        ],
+        "estimatedTokens": 1840,
+        "protectionReasons": [
+          "instruction",
+          "recent-tail",
+          "system-head"
+        ]
+      }
+    },
+    "status": {
+      "bound": true,
+      "focus": "#12 #12 CC04 tools work package",
+      "stageCounts": {
+        "current": 1,
+        "finished": 1,
+        "upcoming": 1,
+        "halted": 1
+      },
+      "collapsibleTaskIds": [
+        11
+      ],
+      "haltedTaskIds": [
+        14
+      ],
+      "pressureState": "unavailable",
+      "protectionCounts": [
+        {
+          "reason": "recent-tail",
+          "count": 8
+        },
+        {
+          "reason": "system-head",
+          "count": 1
+        },
+        {
+          "reason": "instruction",
+          "count": 1
+        },
+        {
+          "reason": "latest-user-input",
+          "count": 1
+        },
+        {
+          "reason": "memo-snapshot",
+          "count": 1
+        }
+      ]
+    },
+    "a14_refusal": {
+      "code": "INVALID_SUMMARY",
+      "field": "requirements"
+    },
+    "happy": {
+      "receipt": {
+        "status": "committed",
+        "durability": "confirmed",
+        "shadowedSeqs": [
+          3,
+          4,
+          6
+        ],
+        "shadowedTokenCount": 1839
+      },
+      "gain": {
+        "tokenSource": "plugin-text-estimate",
+        "meaning": "spanTokens/summaryTokens/reclaimed 为同口径正文估算；ratio 仅表示预计节省，不证明语义完整。receipt.shadowedTokenCount 为宿主所选可见节点 heuristicTokens 之和；实际请求变化见 hostMeasurement，三者不可混加。",
+        "spanTokens": 1840,
+        "summaryTokens": 322,
+        "reclaimed": 1518,
+        "ratio": 0.825,
+        "passes": true,
+        "valueVerdict": "good"
+      },
+      "block": {
+        "blockId": "sb:17",
+        "taskRefs": [
+          {
+            "taskId": 11,
+            "status": "done",
+            "completedBy": "host"
+          }
+        ],
+        "completedByHost": [
+          "taskRefs"
+        ]
+      }
+    },
+    "a16_identity": {
+      "types": [
+        "compaction/start",
+        "compaction/summary",
+        "user/message",
+        "compaction/end"
+      ],
+      "checkpointKind": "compact-checkpoint",
+      "isCheckpoint": true,
+      "userAdmissionUnchanged": true,
+      "summaryFramed": true,
+      "injectionQuotedNotBare": false
+    },
+    "a16_restart": {
+      "summaryVisible": true,
+      "originalsHidden": true,
+      "injectionHiddenAsOriginal": true,
+      "tailVisible": true
+    },
+    "a15": {
+      "empty": {
+        "code": "INVALID_SUMMARY",
+        "detail": {
+          "field": "summary",
+          "allRefusals": [
+            {
+              "field": "summary",
+              "message": "the summary body is empty"
+            }
+          ]
+        },
+        "message": "[INVALID_SUMMARY] summary: the summary body is empty。请核对 search/read 返回的正文 seq，修正摘要后重试；保留约束正文及来源类别，不猜相邻编号，不改候选 sourceSeqs。"
+      },
+      "emptyZeroWrite": true,
+      "overlong": {
+        "code": "NO_GAIN",
+        "detail": {
+          "spanTokens": 1840,
+          "summaryTokens": 2035,
+          "reclaimed": -195,
+          "ratio": -0.106,
+          "thresholds": {
+            "minRatio": 0.15,
+            "minTokens": 256
+          }
+        },
+        "message": "the compaction would not reclaim enough to be worth it"
+      },
+      "replay": {
+        "code": "NO_GAIN",
+        "detail": {
+          "sourceHash": "5de70ea4a31ad6b4a6f308d0fddedf3063d4e2a5bbc56c1a01177181830f4b6e"
+        },
+        "message": "this exact span was already evaluated as no-gain; a changed span gets a fresh verdict"
+      },
+      "finalSeq": 16,
+      "ghostBlocks": 0,
+      "surfaceHasSummary": false
+    },
+    "pins": {
+      "topSeqsBefore": [
+        3,
+        4,
+        6
+      ],
+      "topSeqsAfterPin": [
+        4,
+        6
+      ],
+      "topSeqsAfterUnpin": [
+        3,
+        4,
+        6
+      ],
+      "revisionBeforeIdempotentUnpin": 2,
+      "revisionAfterIdempotentUnpin": 2,
+      "purposes": []
+    }
+  },
+  "exports": [
+    "AUTO_TIDY_RATIO",
+    "AutoTidy",
+    "BlueprintVault",
+    "CAPACITY_RATIO",
+    "CorpusCache",
+    "DEFAULT_CANDIDATE_LIMIT",
+    "DEFAULT_MAX_BLOCKS",
+    "DEFAULT_MAX_CHARS",
+    "DEFAULT_MAX_TOKENS",
+    "DEFAULT_MIN_STEP_GAP",
+    "DEFAULT_OUTPUT_RESERVE_TOKENS",
+    "DEFAULT_READ_BUDGET",
+    "DEFAULT_SAFETY_MARGIN_RATIO",
+    "DEFAULT_SEARCH_LIMIT",
+    "DEFAULT_USER_MESSAGE_LIMIT",
+    "DEFAULT_WORK_BUDGET_TOKENS",
+    "ForgeCompactionEngine",
+    "ForgeContextError",
+    "ForgeContextPanelService",
+    "MAX_CANDIDATE_LIMIT",
+    "MAX_COMPACT_BATCH",
+    "MAX_SEARCH_LIMIT",
+    "MAX_SUMMARY_CHARS",
+    "MAX_USER_MESSAGE_LIMIT",
+    "MIN_GAIN_RATIO",
+    "MIN_GAIN_TOKENS",
+    "MIN_SUBSTANTIVE_USER_CHARS",
+    "NoGainMemory",
+    "OPTIMIZER_FEATURES",
+    "PAGE_CHAR_BUDGET",
+    "PREFER_TIDY_RATIO",
+    "PinStore",
+    "REMIND_RATIO",
+    "ReminderGate",
+    "SUMMARY_BUDGET_RATIO",
+    "SUMMARY_SCHEMA_VERSION",
+    "SUMMARY_TOKEN_BUDGET",
+    "TIDY_GRACE",
+    "TIDY_LIMITS",
+    "USER_MESSAGE_EXCERPT_CHARS",
+    "USER_MESSAGE_FLOOR_CHARS",
+    "USER_MESSAGE_LIST_CHARS",
+    "USER_MESSAGE_PAGE_CHARS",
+    "USER_MESSAGE_SPAN_CHARS",
+    "USER_MESSAGE_SPAN_FLOOR_CHARS",
+    "WORK_PACKAGE_TOKEN_BUDGET",
+    "ZERO_WRITE_REFUSALS",
+    "absent",
+    "admitCandidate",
+    "approxTokens",
+    "assessEvidence",
+    "attachmentPath",
+    "blockById",
+    "blueprintOutline",
+    "buildBlockIndex",
+    "buildStageIndex",
+    "bypassDecision",
+    "bypassMatrix",
+    "candidateDataDirs",
+    "capacityVerdict",
+    "classifyKnownError",
+    "classifyOperation",
+    "cleanupCompressionExchange",
+    "commitCompaction",
+    "compactBatchWithSummaries",
+    "compactOutcomeView",
+    "compactWithSummary",
+    "computeProtection",
+    "computeSnapshotId",
+    "computeSpanId",
+    "corpusHashOf",
+    "createBlueprintVault",
+    "createNoGainMemory",
+    "createPanelService",
+    "createPinStore",
+    "createReminderGate",
+    "default",
+    "defaultAttachmentRoot",
+    "dependencies",
+    "describeField",
+    "digestOf",
+    "digestStale",
+    "effectiveRatio",
+    "encodeLedgerPayload",
+    "estimateGain",
+    "extractContent",
+    "falselyCompleted",
+    "fingerprintEvidence",
+    "firstShadowableIndex",
+    "forgeExtension",
+    "getSharedPanelService",
+    "haltedPreserved",
+    "handshake",
+    "hashRequest",
+    "isAbortError",
+    "isRealUserEvent",
+    "isSystemHead",
+    "issuedCandidate",
+    "joinParts",
+    "known",
+    "listCandidates",
+    "logVersionChanged",
+    "mayHaveWritten",
+    "parseBlueprint",
+    "parseContentAddress",
+    "parseQuery",
+    "pressureStage",
+    "previewCompaction",
+    "queueCompressionCleanup",
+    "readAll",
+    "readAttachmentRef",
+    "readBlueprint",
+    "readCompressionReceipt",
+    "readContextSnapshot",
+    "readForgeLiveState",
+    "readLedger",
+    "readLogVersion",
+    "readManifest",
+    "readPage",
+    "readPressure",
+    "readSpanUserInput",
+    "readSpanUserMessages",
+    "readUserMessages",
+    "resolveAttachment",
+    "resolveCompactParams",
+    "resumePolicy",
+    "reviewSummary",
+    "revisionRefusals",
+    "searchSession",
+    "serializeSummary",
+    "sliceSafe",
+    "snapEnd",
+    "snapStart",
+    "spanHash",
+    "spansProtected",
+    "staleAgainstSurface",
+    "staleAgainstUserInput",
+    "statusReport",
+    "summarizeAttachments",
+    "summaryBlockId",
+    "supportsContextSnapshot",
+    "surfaceHashOf",
+    "throwIfRefused",
+    "unavailable",
+    "workBudget"
+  ]
+}

@@ -1,0 +1,136 @@
+
+──────────────────────────────────────────────────────────────────────
+--- SessionStore.prototype.create/2 ---
+create(id, options) {
+		const session = this.prepare(id, options);
+		this.ctx.effect(function* () {
+			yield this.enter(session);
+			this.announce(session);
+		}.bind(this), "sessions.create()");
+		return session;
+	}
+
+──────────────────────────────────────────────────────────────────────
+--- SessionStore.prototype.prepare/2 ---
+prepare(id, options) {
+		let sessionId;
+		if (id === void 0) do
+			sessionId = brandString(`session-${++this.counter}`);
+		while (this.store.has(sessionId));
+		else sessionId = brandString(id);
+		if (this.store.has(sessionId)) throw new Error(`session "${sessionId}" already exists`);
+		if (options !== void 0) {
+			const { eventState } = options;
+			switch (eventState) {
+				case "detached":
+				case "shared-frozen": return Session.fromRestore(sessionId, options.seed, options.meta, options.inheritedEventCount, eventState, this.projections);
+				case void 0: break;
+				/* v8 ignore next -- closed-union exhaustiveness guard */
+				default: assertNever(eventState, "SessionStore.prepare event state");
+			}
+		}
+		const seed = options?.seed;
+		const meta = options?.meta;
+		const header = {
+			version: 4,
+			id: sessionId,
+			createdAt: meta?.createdAt ?? Date.now(),
+			...meta?.cwd === void 0 ? {} : { cwd: meta.cwd },
+			...meta?.parentSession === void 0 ? {} : { parentSession: meta.parentSession },
+			isSeeded: meta?.isSeeded ?? false,
+			...meta?.origin === void 0 ? {} : { origin: meta.origin },
+			...meta?.delegationDepth === void 0 ? {} : { delegationDepth: meta.delegationDepth },
+			...meta?.agentPreset === void 0 ? {} : { agentPreset: meta.agentPreset }
+		};
+		return Session.create(sessionId, seed, header, options?.inheritedEventCount, this.projections);
+	}
+
+──────────────────────────────────────────────────────────────────────
+--- SessionStore.prototype.enter/1 ---
+enter(session) {
+		const id = session.id;
+		const carrier = scopeTarget(session, scopeOf(this.ctx));
+		if (this.store.has(id)) throw new Error(`session "${id}" already exists`);
+		if (attachments.has(session)) throw new Error(`session "${id}" is already attached to a store`);
+		const entry = {
+			id,
+			session,
+			carrier,
+			emitCtx: this.ctx,
+			announced: false,
+			announcing: false,
+			appending: false,
+			detachRequested: false,
+			detach: () => {
+				this.detachEntered(entry);
+			}
+		};
+		this.store.set(id, entry);
+		attachments.set(session, entry);
+		let entered = true;
+		const detach = () => {
+			if (!entered) return;
+			entered = false;
+			if (entry.announcing || entry.appending) {
+				entry.detachRequested = true;
+				return;
+			}
+			entry.detach();
+		};
+		return detach;
+	}
+
+──────────────────────────────────────────────────────────────────────
+--- SessionStore.prototype.flush/1 ---
+async flush(session) {
+		const { carrier } = this.liveEntryFor(session);
+		const callbackArgs = [session];
+		const callbacks = collectSessionCallbacks(this.ctx, [
+			carrier,
+			"session/flush",
+			session
+		]);
+		const failure = (await Promise.allSettled(callbacks.map((callback) => {
+			try {
+				return callback(...callbackArgs);
+			} catch (error) {
+				return Promise.reject(error);
+			}
+		}))).find((result) => result.status === "rejected");
+		if (failure !== void 0) throw failure.reason;
+		return callbacks.length > 0;
+	}
+
+──────────────────────────────────────────────────────────────────────
+--- SessionStore.prototype.liveEntryFor/1 ---
+liveEntryFor(session) {
+		const entry = attachments.get(session);
+		if (entry === void 0 || this.store.get(entry.id) !== entry) throw new Error(`session "${session.id}" is not live in this store`);
+		return entry;
+	}
+
+──────────────────────────────────────────────────────────────────────
+--- SessionStore.prototype.announce/1 ---
+announce(session) {
+		const entry = this.liveEntryFor(session);
+		if (entry.announced || entry.announcing) throw new Error(`session "${entry.id}" was already announced`);
+		entry.announced = true;
+		const callbackArgs = [session];
+		entry.announcing = true;
+		try {
+			const callbacks = collectSessionCallbacks(this.ctx, [
+				entry.carrier,
+				"session/created",
+				session
+			]);
+			for (const callback of callbacks) {
+				const returned = callback(...callbackArgs);
+				Promise.resolve(returned).catch((error) => {
+					this.ctx.logger.warn(`session "${entry.id}": session/created listener rejected: ${String(error)}`);
+				});
+			}
+		} finally {
+			entry.announcing = false;
+			if (entry.detachRequested && !entry.appending) entry.detach();
+		}
+	}

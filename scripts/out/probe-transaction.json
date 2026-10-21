@@ -1,0 +1,1337 @@
+{
+  "host": {
+    "asarDsh": "D:/DSH/resources/app.asar/dsh",
+    "packages": {
+      "dsh-session": "0.2.0-rc.2",
+      "dsh-compaction": "0.2.0-rc.2",
+      "dsh-llm": "0.2.0-rc.2",
+      "dsh-session-format-v3-to-v4": "0.2.0-rc.2"
+    }
+  },
+  "gates": {
+    "assertV4RowAdmission": {
+      "arity": 2,
+      "source": "function assertV4RowAdmission(row, knownEventTypes) {\n\tif (isSessionFormatJsonObject(row)) {\n\t\tif (row[\"type\"] === \"developer/message\" && row[\"ignorable\"] === true && knownEventTypes?.has(\"developer/m"
+    },
+    "assertReleasedV4Header": {
+      "arity": 1,
+      "source": "function assertReleasedV4Header(header) {\n\tif (!isSessionFormatJsonObject(header) || header[\"version\"] !== 4) throw new SessionFormatError(\"expected format v4 header\");\n\tconst required = [\n\t\t\"version\""
+    },
+    "assertReleasedV4Relationships": {
+      "arity": 2,
+      "source": "function assertReleasedV4Relationships(artifact, knownEventTypes) {\n\tconst ids = /* @__PURE__ */ new Set();\n\tfor (const event of artifact.events) {\n\t\tif (!knownEventTypes.has(event.type)) continue;\n\t\t"
+    },
+    "restoreReleasedV4Artifact": {
+      "arity": 2,
+      "source": "function restoreReleasedV4Artifact(artifact, knownEventTypes) {\n\tassertReleasedV4Header(artifact.header);\n\tconst cut = sessionFormatCount(artifact.inheritedEventCount, \"format v4 inherited event count"
+    },
+    "encodeHeader": {
+      "arity": 2,
+      "source": "encodeHeader(header, inheritedEventCount) {\n\t\tassertReleasedV4Header(header);\n\t\treturn {\n\t\t\t...releasedV2SessionFormatCodec.encodeHeader({\n\t\t\t\t...header,\n\t\t\t\tversion: 2\n\t\t\t}, inheritedEventCount),\n\t\t\t"
+    },
+    "encodeEvent": {
+      "arity": 1,
+      "source": "encodeEvent(event) {\n\t\tif (event.type === \"developer/message\" && event[\"ignorable\"] === true) {\n\t\t\tassertV4DeveloperData(event);\n\t\t\tassertV4RetiredSyntax(event);\n\t\t}\n\t\tassertV4RowAdmission(event);\n\t\tr"
+    },
+    "createDecoder": {
+      "arity": 2,
+      "source": "createDecoder(value, recovery) {\n\t\tconst decoder = releasedV2SessionFormatCodec.createDecoder(physicalV2(value), recovery);\n\t\treturn {\n\t\t\t...decoder,\n\t\t\theader: {\n\t\t\t\t...decoder.header,\n\t\t\t\tversion: 4"
+    },
+    "compactCheckpointSource": {
+      "arity": 2,
+      "source": "function compactCheckpointSource(compactionId, sourceCommandId) {\n\treturn Object.freeze({\n\t\t...COMPACT_CHECKPOINT_MARKER,\n\t\tcompactionId,\n\t\t...sourceCommandId === void 0 ? {} : { sourceCommandId }\n\t})"
+    },
+    "CompactionId": {
+      "arity": 1,
+      "source": "function CompactionId(id) {\n\treturn id;\n}"
+    }
+  },
+  "shapeMatrix": {
+    "system/message": {
+      "bare": {
+        "append": true,
+        "encode": false,
+        "derive": false,
+        "relationships": false,
+        "seed": false,
+        "pass": false,
+        "firstError": "system/message turn must be a non-negative safe integer",
+        "durableData": "{\"role\":\"system\",\"content\":[{\"type\":\"text\",\"text\":\"shape check\"}],\"source\":{\"kind\":\"system-prompt\"},\"id\":\"abb40e43-c77b-4ef9-a6d0-1a717d5b7b74\"}"
+      },
+      "wrapped": {
+        "append": true,
+        "encode": false,
+        "derive": true,
+        "relationships": false,
+        "seed": true,
+        "pass": false,
+        "firstError": "system/message turn must be a non-negative safe integer",
+        "durableData": "{\"message\":{\"role\":\"system\",\"content\":[{\"type\":\"text\",\"text\":\"shape check\"}],\"source\":{\"kind\":\"system-prompt\"},\"id\":\"4f670581-38c2-4a61-933e-17c861737ee6\"}}"
+      },
+      "coords+wrapped": {
+        "append": true,
+        "encode": true,
+        "derive": true,
+        "relationships": true,
+        "seed": true,
+        "pass": true,
+        "firstError": null,
+        "durableData": "{\"turn\":1,\"step\":1,\"message\":{\"role\":\"system\",\"content\":[{\"type\":\"text\",\"text\":\"shape check\"}],\"source\":{\"kind\":\"system-prompt\"},\"id\":\"f8dee308-8de7-417e-9a9b-6f828746b712\"}}"
+      },
+      "coords+merged": {
+        "append": true,
+        "encode": false,
+        "derive": false,
+        "relationships": false,
+        "seed": false,
+        "pass": false,
+        "firstError": "format v4 system message requires an object",
+        "durableData": "{\"role\":\"system\",\"content\":[{\"type\":\"text\",\"text\":\"shape check\"}],\"source\":{\"kind\":\"system-prompt\"},\"id\":\"8bbfd4e3-8797-4e26-bca4-2d99c23ffd29\",\"turn\":1,\"step\":1}"
+      },
+      "coords+wrapped+route": {
+        "append": true,
+        "encode": true,
+        "derive": true,
+        "relationships": true,
+        "seed": false,
+        "pass": false,
+        "firstError": "seed system/message at index 2 message must have system-prompt source",
+        "durableData": "{\"turn\":1,\"step\":1,\"message\":{\"role\":\"system\",\"content\":[{\"type\":\"text\",\"text\":\"shape check\"}],\"source\":{\"kind\":\"model\",\"provider\":\"probe\",\"model\":\"probe\"},\"id\":\"783d04f4-6268-48a4-ab25-9b3c1309c299\"}…"
+      },
+      "coords+wrapped+settled": {
+        "append": true,
+        "encode": true,
+        "derive": true,
+        "relationships": true,
+        "seed": false,
+        "pass": false,
+        "firstError": "seed system/message at index 2 message must have system-prompt source",
+        "durableData": "{\"turn\":1,\"step\":1,\"message\":{\"role\":\"system\",\"content\":[{\"type\":\"text\",\"text\":\"shape check\"}],\"source\":{\"kind\":\"model\",\"provider\":\"probe\",\"model\":\"probe\"},\"id\":\"eba45bb8-9dbe-402c-a8f2-5a09f596f5f0\"}…"
+      }
+    },
+    "user/message": {
+      "bare": {
+        "append": true,
+        "encode": true,
+        "derive": true,
+        "relationships": true,
+        "seed": true,
+        "pass": true,
+        "firstError": null,
+        "durableData": "{\"content\":[{\"type\":\"text\",\"text\":\"shape check\"}],\"source\":{\"kind\":\"user\"},\"role\":\"user\",\"id\":\"6e9ea16e-1b10-41d8-8bca-2fdf27e6f2db\"}"
+      },
+      "wrapped": {
+        "append": true,
+        "encode": true,
+        "derive": true,
+        "relationships": false,
+        "seed": false,
+        "pass": false,
+        "firstError": "format v4 message requires a producer-owned source kind",
+        "durableData": "{\"message\":{\"content\":[{\"type\":\"text\",\"text\":\"shape check\"}],\"source\":{\"kind\":\"user\"},\"role\":\"user\",\"id\":\"96b5e06c-25b6-421d-b9c4-0f74bb204b98\"}}"
+      },
+      "coords+wrapped": {
+        "append": true,
+        "encode": true,
+        "derive": true,
+        "relationships": false,
+        "seed": false,
+        "pass": false,
+        "firstError": "format v4 message requires a producer-owned source kind",
+        "durableData": "{\"turn\":1,\"step\":1,\"message\":{\"content\":[{\"type\":\"text\",\"text\":\"shape check\"}],\"source\":{\"kind\":\"user\"},\"role\":\"user\",\"id\":\"7779583e-3bf0-4642-bd8c-95fbe05a9e56\"}}"
+      },
+      "coords+merged": {
+        "append": true,
+        "encode": true,
+        "derive": true,
+        "relationships": true,
+        "seed": true,
+        "pass": true,
+        "firstError": null,
+        "durableData": "{\"content\":[{\"type\":\"text\",\"text\":\"shape check\"}],\"source\":{\"kind\":\"user\"},\"role\":\"user\",\"id\":\"b469d971-5123-4071-ab1f-668c6875bf8c\",\"turn\":1,\"step\":1}"
+      },
+      "coords+wrapped+route": {
+        "append": true,
+        "encode": true,
+        "derive": true,
+        "relationships": false,
+        "seed": false,
+        "pass": false,
+        "firstError": "format v4 message requires a producer-owned source kind",
+        "durableData": "{\"turn\":1,\"step\":1,\"message\":{\"content\":[{\"type\":\"text\",\"text\":\"shape check\"}],\"source\":{\"kind\":\"model\",\"provider\":\"probe\",\"model\":\"probe\"},\"role\":\"user\",\"id\":\"61f6c772-3cc5-4a32-bc93-63531deac8a4\"}}"
+      },
+      "coords+wrapped+settled": {
+        "append": true,
+        "encode": true,
+        "derive": true,
+        "relationships": false,
+        "seed": false,
+        "pass": false,
+        "firstError": "format v4 message requires a producer-owned source kind",
+        "durableData": "{\"turn\":1,\"step\":1,\"message\":{\"content\":[{\"type\":\"text\",\"text\":\"shape check\"}],\"source\":{\"kind\":\"model\",\"provider\":\"probe\",\"model\":\"probe\"},\"role\":\"user\",\"id\":\"8d5d468e-a570-41dd-9b1f-bd8c0edca3f0\"},\"…"
+      }
+    },
+    "assistant/message": {
+      "bare": {
+        "append": true,
+        "encode": true,
+        "derive": false,
+        "relationships": false,
+        "seed": false,
+        "pass": false,
+        "firstError": "Cannot read properties of undefined (reading 'content')",
+        "durableData": "{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"shape check\"}],\"source\":{\"kind\":\"model\"},\"id\":\"35cbb0c7-aff8-4815-b7d6-6be5bd1f3faf\"}"
+      },
+      "wrapped": {
+        "append": true,
+        "encode": true,
+        "derive": true,
+        "relationships": false,
+        "seed": false,
+        "pass": false,
+        "firstError": "assistant/message does not match an open turn and step",
+        "durableData": "{\"message\":{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"shape check\"}],\"source\":{\"kind\":\"model\"},\"id\":\"d74a1548-0050-48f5-8c85-f240ef4566d6\"}}"
+      },
+      "coords+wrapped": {
+        "append": true,
+        "encode": true,
+        "derive": true,
+        "relationships": true,
+        "seed": false,
+        "pass": false,
+        "firstError": "seed assistant/message at index 2 message must have model source",
+        "durableData": "{\"turn\":1,\"step\":1,\"message\":{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"shape check\"}],\"source\":{\"kind\":\"model\"},\"id\":\"4cebb92d-9ba5-422b-b0b6-facdcc084a0e\"}}"
+      },
+      "coords+merged": {
+        "append": true,
+        "encode": true,
+        "derive": false,
+        "relationships": false,
+        "seed": false,
+        "pass": false,
+        "firstError": "Cannot read properties of undefined (reading 'content')",
+        "durableData": "{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"shape check\"}],\"source\":{\"kind\":\"model\"},\"id\":\"86683d00-5eb5-4223-919b-82ed2b99589a\",\"turn\":1,\"step\":1}"
+      },
+      "coords+wrapped+route": {
+        "append": true,
+        "encode": true,
+        "derive": true,
+        "relationships": true,
+        "seed": false,
+        "pass": false,
+        "firstError": "seed assistant/message at index 2 has invalid settlement fields",
+        "durableData": "{\"turn\":1,\"step\":1,\"message\":{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"shape check\"}],\"source\":{\"kind\":\"model\",\"provider\":\"probe\",\"model\":\"probe\"},\"id\":\"027aac7c-521b-42fc-a8b4-6c905b18f52…"
+      },
+      "coords+wrapped+settled": {
+        "append": true,
+        "encode": true,
+        "derive": true,
+        "relationships": true,
+        "seed": true,
+        "pass": true,
+        "firstError": null,
+        "durableData": "{\"turn\":1,\"step\":1,\"message\":{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"shape check\"}],\"source\":{\"kind\":\"model\",\"provider\":\"probe\",\"model\":\"probe\"},\"id\":\"54358f8a-d1f6-4b68-8dc8-79c31614af0…"
+      }
+    },
+    "developer/message": {
+      "bare": {
+        "append": true,
+        "encode": false,
+        "derive": false,
+        "relationships": false,
+        "seed": false,
+        "pass": false,
+        "firstError": "format v4 developer/message requires turn, step, and a developer message",
+        "durableData": "{\"content\":[{\"type\":\"text\",\"text\":\"shape check\"}],\"role\":\"developer\",\"id\":\"3f005340-9181-4ec4-b7bc-2a325a71c174\"}"
+      },
+      "wrapped": {
+        "append": true,
+        "encode": false,
+        "derive": true,
+        "relationships": false,
+        "seed": false,
+        "pass": false,
+        "firstError": "developer/message turn must be a non-negative safe integer",
+        "durableData": "{\"message\":{\"content\":[{\"type\":\"text\",\"text\":\"shape check\"}],\"role\":\"developer\",\"id\":\"1a8af62c-8eea-43ad-b293-6544e49138f6\"}}"
+      },
+      "coords+wrapped": {
+        "append": true,
+        "encode": false,
+        "derive": true,
+        "relationships": false,
+        "seed": false,
+        "pass": false,
+        "firstError": "format v4 developer message requires id, role, content, and a producer-owned source",
+        "durableData": "{\"turn\":1,\"step\":1,\"message\":{\"content\":[{\"type\":\"text\",\"text\":\"shape check\"}],\"role\":\"developer\",\"id\":\"e62e23c5-c4a1-47d4-8d38-bc8495ca5f3a\"}}"
+      },
+      "coords+merged": {
+        "append": true,
+        "encode": false,
+        "derive": false,
+        "relationships": false,
+        "seed": false,
+        "pass": false,
+        "firstError": "format v4 developer/message requires turn, step, and a developer message",
+        "durableData": "{\"content\":[{\"type\":\"text\",\"text\":\"shape check\"}],\"role\":\"developer\",\"id\":\"026771c3-885d-43f9-a3a0-b4989e99d251\",\"turn\":1,\"step\":1}"
+      },
+      "coords+wrapped+route": {
+        "append": true,
+        "encode": true,
+        "derive": true,
+        "relationships": true,
+        "seed": true,
+        "pass": true,
+        "firstError": null,
+        "durableData": "{\"turn\":1,\"step\":1,\"message\":{\"content\":[{\"type\":\"text\",\"text\":\"shape check\"}],\"role\":\"developer\",\"id\":\"95caef42-da39-4bba-b36c-24d2c3fa2173\",\"source\":{\"kind\":\"model\",\"provider\":\"probe\",\"model\":\"probe…"
+      },
+      "coords+wrapped+settled": {
+        "append": true,
+        "encode": true,
+        "derive": true,
+        "relationships": true,
+        "seed": true,
+        "pass": true,
+        "firstError": null,
+        "durableData": "{\"turn\":1,\"step\":1,\"message\":{\"content\":[{\"type\":\"text\",\"text\":\"shape check\"}],\"role\":\"developer\",\"id\":\"be0b7922-cd2b-4a5a-adfe-77190dd7af27\",\"source\":{\"kind\":\"model\",\"provider\":\"probe\",\"model\":\"probe…"
+      }
+    }
+  },
+  "shapeVerdict": {
+    "system/message": [
+      "coords+wrapped"
+    ],
+    "user/message": [
+      "bare",
+      "coords+merged"
+    ],
+    "assistant/message": [
+      "coords+wrapped+settled"
+    ],
+    "developer/message": [
+      "coords+wrapped+route",
+      "coords+wrapped+settled"
+    ]
+  },
+  "chosenShapes": {
+    "systemMessage": "coords+wrapped",
+    "assistantMessage": "coords+wrapped+settled"
+  },
+  "fixture": {
+    "openTurnAtTransaction": 1,
+    "surfaceSeqs": [
+      3,
+      4
+    ],
+    "eventCount": 11,
+    "layout": [
+      {
+        "seq": 0,
+        "type": "turn/start",
+        "surfaceEligible": false
+      },
+      {
+        "seq": 1,
+        "type": "step/start",
+        "surfaceEligible": false
+      },
+      {
+        "seq": 2,
+        "type": "system/message",
+        "surfaceEligible": true
+      },
+      {
+        "seq": 3,
+        "type": "user/message",
+        "surfaceEligible": true
+      },
+      {
+        "seq": 4,
+        "type": "assistant/message",
+        "surfaceEligible": true
+      },
+      {
+        "seq": 5,
+        "type": "compaction/start",
+        "surfaceEligible": false
+      },
+      {
+        "seq": 6,
+        "type": "compaction/summary",
+        "surfaceEligible": false
+      },
+      {
+        "seq": 7,
+        "type": "user/message",
+        "surfaceEligible": true
+      },
+      {
+        "seq": 8,
+        "type": "compaction/end",
+        "surfaceEligible": false
+      },
+      {
+        "seq": 9,
+        "type": "step/end",
+        "surfaceEligible": false
+      },
+      {
+        "seq": 10,
+        "type": "turn/end",
+        "surfaceEligible": false
+      }
+    ]
+  },
+  "transaction": {
+    "requestedSpan": {
+      "start": 3,
+      "end": 4
+    },
+    "writes": [
+      {
+        "name": "compaction/start",
+        "ok": true,
+        "seq": 5,
+        "type": "compaction/start"
+      },
+      {
+        "name": "compaction/summary",
+        "ok": true,
+        "seq": 6,
+        "type": "compaction/summary"
+      },
+      {
+        "name": "user/message checkpoint replace",
+        "ok": true,
+        "seq": 7,
+        "type": "user/message"
+      },
+      {
+        "name": "compaction/end",
+        "ok": true,
+        "seq": 8,
+        "type": "compaction/end"
+      }
+    ],
+    "compactionId": "1d3bbd2b-f53c-4258-a19a-226a67c1812b",
+    "liveSurface": [
+      {
+        "role": "system",
+        "kind": "system-prompt",
+        "text": "[{\"type\":\"text\",\"text\":\"SYSTEM cc00\"}]"
+      },
+      {
+        "role": "user",
+        "kind": "compact-checkpoint",
+        "text": "[{\"type\":\"text\",\"text\":\"CC00 summary of the shadowed span\"}]"
+      }
+    ]
+  },
+  "format": {
+    "rows": [
+      {
+        "seq": 0,
+        "type": "turn/start",
+        "ok": true,
+        "row": "{\"type\":\"turn/start\",\"seq\":0,\"time\":1791468413723,\"data\":{\"turn\":1}}"
+      },
+      {
+        "seq": 1,
+        "type": "step/start",
+        "ok": true,
+        "row": "{\"type\":\"step/start\",\"seq\":1,\"time\":1791468413723,\"data\":{\"turn\":1,\"step\":1}}"
+      },
+      {
+        "seq": 2,
+        "type": "system/message",
+        "ok": true,
+        "row": "{\"type\":\"system/message\",\"seq\":2,\"time\":1791468413723,\"data\":{\"turn\":1,\"step\":1,\"message\":{\"role\":\"system\",\"content\":[{\"type\":\"text\",\"text\":\"SYSTEM cc00\"}],\"source\":{\"kind\":\"system-prompt\"},\"id\":\"11464ebb-90fe-4ee9-9941-7d471fd853e4\"}},\"surfaceOp\":\"append\"}"
+      },
+      {
+        "seq": 3,
+        "type": "user/message",
+        "ok": true,
+        "row": "{\"type\":\"user/message\",\"seq\":3,\"time\":1791468413723,\"data\":{\"content\":[{\"type\":\"text\",\"text\":\"U1 first question about the build\"}],\"source\":{\"kind\":\"user\"},\"role\":\"user\",\"id\":\"c0cd9a09-a4cf-4ed5-bb3d-bf75c0e450c2\"},\"surfaceOp\":\"append\"}"
+      },
+      {
+        "seq": 4,
+        "type": "assistant/message",
+        "ok": true,
+        "row": "{\"type\":\"assistant/message\",\"seq\":4,\"time\":1791468413723,\"data\":{\"turn\":1,\"step\":1,\"message\":{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"A1 answered the first question\"}],\"source\":{\"kind\":\"model\",\"provider\":\"probe\",\"model\":\"probe\"},\"id\":\"a1d16ef7-bd2e-4ef2-83dc-e3eb52326a84\"},\"stream\":[],\"usage\":{\"inputTokens\":1,\"outputTokens\":1,\"totalTokens\":2,\"ca…"
+      },
+      {
+        "seq": 5,
+        "type": "compaction/start",
+        "ok": true,
+        "row": "{\"type\":\"compaction/start\",\"seq\":5,\"time\":1791468413723,\"data\":{\"compactionId\":\"1d3bbd2b-f53c-4258-a19a-226a67c1812b\",\"turn\":1}}"
+      },
+      {
+        "seq": 6,
+        "type": "compaction/summary",
+        "ok": true,
+        "row": "{\"type\":\"compaction/summary\",\"seq\":6,\"time\":1791468413723,\"data\":{\"compactionId\":\"1d3bbd2b-f53c-4258-a19a-226a67c1812b\",\"summary\":[{\"type\":\"text\",\"text\":\"CC00 summary of the shadowed span\"}],\"shadowedRange\":{\"start\":3,\"end\":4},\"shadowedSeqs\":[3,4],\"shadowedTokenCount\":42,\"provider\":\"probe\",\"model\":\"probe\"}}"
+      },
+      {
+        "seq": 7,
+        "type": "user/message",
+        "ok": true,
+        "row": "{\"type\":\"user/message\",\"seq\":7,\"time\":1791468413723,\"data\":{\"content\":[{\"type\":\"text\",\"text\":\"CC00 summary of the shadowed span\"}],\"source\":{\"kind\":\"compact-checkpoint\",\"compactionId\":\"1d3bbd2b-f53c-4258-a19a-226a67c1812b\"},\"role\":\"user\",\"id\":\"c7815d50-61bf-47d4-9a1c-363584cb1aa0\"},\"sourceEventSeqs\":[3,4],\"surfaceOp\":{\"op\":\"replace\",\"startSeq\":3,\"endSeq\":4}}"
+      },
+      {
+        "seq": 8,
+        "type": "compaction/end",
+        "ok": true,
+        "row": "{\"type\":\"compaction/end\",\"seq\":8,\"time\":1791468413723,\"data\":{\"compactionId\":\"1d3bbd2b-f53c-4258-a19a-226a67c1812b\",\"turn\":1}}"
+      },
+      {
+        "seq": 9,
+        "type": "step/end",
+        "ok": true,
+        "row": "{\"type\":\"step/end\",\"seq\":9,\"time\":1791468413724,\"data\":{\"turn\":1,\"step\":1,\"reason\":{\"kind\":\"completed\"}}}"
+      },
+      {
+        "seq": 10,
+        "type": "turn/end",
+        "ok": true,
+        "row": "{\"type\":\"turn/end\",\"seq\":10,\"time\":1791468413724,\"data\":{\"turn\":1,\"reason\":{\"kind\":\"completed\"}}}"
+      }
+    ],
+    "rejected": [],
+    "headerRowOk": true,
+    "rowCount": 11,
+    "relationships": "accepted"
+  },
+  "recovery": {
+    "fileBytes": 2299,
+    "restoredEventCount": 11,
+    "messagesEqual": true,
+    "summaryVisible": true,
+    "originalsHidden": true,
+    "roles": [
+      "system",
+      "user"
+    ]
+  },
+  "recoverySteps": [
+    {
+      "name": "format:assertReleasedV4Relationships",
+      "ok": true
+    },
+    {
+      "name": "recovery:decodeAll",
+      "ok": true
+    },
+    {
+      "name": "recovery:new Session",
+      "ok": true
+    },
+    {
+      "name": "recovery:deriveMessages(live)",
+      "ok": true
+    },
+    {
+      "name": "recovery:deriveMessages(reopened)",
+      "ok": true
+    }
+  ],
+  "failedPrefixes": {
+    "total": 12,
+    "accepted": 12,
+    "rejected": 0,
+    "rows": [
+      {
+        "keep": 0,
+        "lastType": "(header only)",
+        "ok": true,
+        "events": 0
+      },
+      {
+        "keep": 1,
+        "lastType": "turn/start",
+        "ok": true,
+        "events": 1
+      },
+      {
+        "keep": 2,
+        "lastType": "step/start",
+        "ok": true,
+        "events": 2
+      },
+      {
+        "keep": 3,
+        "lastType": "system/message",
+        "ok": true,
+        "events": 3
+      },
+      {
+        "keep": 4,
+        "lastType": "user/message",
+        "ok": true,
+        "events": 4
+      },
+      {
+        "keep": 5,
+        "lastType": "assistant/message",
+        "ok": true,
+        "events": 5
+      },
+      {
+        "keep": 6,
+        "lastType": "compaction/start",
+        "ok": true,
+        "events": 6
+      },
+      {
+        "keep": 7,
+        "lastType": "compaction/summary",
+        "ok": true,
+        "events": 7
+      },
+      {
+        "keep": 8,
+        "lastType": "user/message",
+        "ok": true,
+        "events": 8
+      },
+      {
+        "keep": 9,
+        "lastType": "compaction/end",
+        "ok": true,
+        "events": 9
+      },
+      {
+        "keep": 10,
+        "lastType": "step/end",
+        "ok": true,
+        "events": 10
+      },
+      {
+        "keep": 11,
+        "lastType": "turn/end",
+        "ok": true,
+        "events": 11
+      }
+    ]
+  },
+  "steps": [
+    {
+      "name": "shape:append",
+      "ok": true
+    },
+    {
+      "name": "shape:encode",
+      "ok": false,
+      "error": "system/message turn must be a non-negative safe integer"
+    },
+    {
+      "name": "shape:derive",
+      "ok": false,
+      "error": "Cannot read properties of undefined (reading 'content')"
+    },
+    {
+      "name": "shape:relationships",
+      "ok": false,
+      "error": "system/message requires a message"
+    },
+    {
+      "name": "shape:seed",
+      "ok": false,
+      "error": "seed system/message at index 2 lacks an identified message"
+    },
+    {
+      "name": "shape:append",
+      "ok": true
+    },
+    {
+      "name": "shape:encode",
+      "ok": false,
+      "error": "system/message turn must be a non-negative safe integer"
+    },
+    {
+      "name": "shape:derive",
+      "ok": true
+    },
+    {
+      "name": "shape:relationships",
+      "ok": false,
+      "error": "system/message does not match an open turn and step"
+    },
+    {
+      "name": "shape:seed",
+      "ok": true
+    },
+    {
+      "name": "shape:append",
+      "ok": true
+    },
+    {
+      "name": "shape:encode",
+      "ok": true
+    },
+    {
+      "name": "shape:derive",
+      "ok": true
+    },
+    {
+      "name": "shape:relationships",
+      "ok": true
+    },
+    {
+      "name": "shape:seed",
+      "ok": true
+    },
+    {
+      "name": "shape:append",
+      "ok": true
+    },
+    {
+      "name": "shape:encode",
+      "ok": false,
+      "error": "format v4 system message requires an object"
+    },
+    {
+      "name": "shape:derive",
+      "ok": false,
+      "error": "Cannot read properties of undefined (reading 'content')"
+    },
+    {
+      "name": "shape:relationships",
+      "ok": false,
+      "error": "system/message requires a message"
+    },
+    {
+      "name": "shape:seed",
+      "ok": false,
+      "error": "seed system/message at index 2 lacks an identified message"
+    },
+    {
+      "name": "shape:append",
+      "ok": true
+    },
+    {
+      "name": "shape:encode",
+      "ok": true
+    },
+    {
+      "name": "shape:derive",
+      "ok": true
+    },
+    {
+      "name": "shape:relationships",
+      "ok": true
+    },
+    {
+      "name": "shape:seed",
+      "ok": false,
+      "error": "seed system/message at index 2 message must have system-prompt source"
+    },
+    {
+      "name": "shape:append",
+      "ok": true
+    },
+    {
+      "name": "shape:encode",
+      "ok": true
+    },
+    {
+      "name": "shape:derive",
+      "ok": true
+    },
+    {
+      "name": "shape:relationships",
+      "ok": true
+    },
+    {
+      "name": "shape:seed",
+      "ok": false,
+      "error": "seed system/message at index 2 message must have system-prompt source"
+    },
+    {
+      "name": "shape:append",
+      "ok": true
+    },
+    {
+      "name": "shape:encode",
+      "ok": true
+    },
+    {
+      "name": "shape:derive",
+      "ok": true
+    },
+    {
+      "name": "shape:relationships",
+      "ok": true
+    },
+    {
+      "name": "shape:seed",
+      "ok": true
+    },
+    {
+      "name": "shape:append",
+      "ok": true
+    },
+    {
+      "name": "shape:encode",
+      "ok": true
+    },
+    {
+      "name": "shape:derive",
+      "ok": true
+    },
+    {
+      "name": "shape:relationships",
+      "ok": false,
+      "error": "format v4 message requires a producer-owned source kind"
+    },
+    {
+      "name": "shape:seed",
+      "ok": false,
+      "error": "seed user/message at index 2 lacks an identified message"
+    },
+    {
+      "name": "shape:append",
+      "ok": true
+    },
+    {
+      "name": "shape:encode",
+      "ok": true
+    },
+    {
+      "name": "shape:derive",
+      "ok": true
+    },
+    {
+      "name": "shape:relationships",
+      "ok": false,
+      "error": "format v4 message requires a producer-owned source kind"
+    },
+    {
+      "name": "shape:seed",
+      "ok": false,
+      "error": "seed user/message at index 2 lacks an identified message"
+    },
+    {
+      "name": "shape:append",
+      "ok": true
+    },
+    {
+      "name": "shape:encode",
+      "ok": true
+    },
+    {
+      "name": "shape:derive",
+      "ok": true
+    },
+    {
+      "name": "shape:relationships",
+      "ok": true
+    },
+    {
+      "name": "shape:seed",
+      "ok": true
+    },
+    {
+      "name": "shape:append",
+      "ok": true
+    },
+    {
+      "name": "shape:encode",
+      "ok": true
+    },
+    {
+      "name": "shape:derive",
+      "ok": true
+    },
+    {
+      "name": "shape:relationships",
+      "ok": false,
+      "error": "format v4 message requires a producer-owned source kind"
+    },
+    {
+      "name": "shape:seed",
+      "ok": false,
+      "error": "seed user/message at index 2 lacks an identified message"
+    },
+    {
+      "name": "shape:append",
+      "ok": true
+    },
+    {
+      "name": "shape:encode",
+      "ok": true
+    },
+    {
+      "name": "shape:derive",
+      "ok": true
+    },
+    {
+      "name": "shape:relationships",
+      "ok": false,
+      "error": "format v4 message requires a producer-owned source kind"
+    },
+    {
+      "name": "shape:seed",
+      "ok": false,
+      "error": "seed user/message at index 2 lacks an identified message"
+    },
+    {
+      "name": "shape:append",
+      "ok": true
+    },
+    {
+      "name": "shape:encode",
+      "ok": true
+    },
+    {
+      "name": "shape:derive",
+      "ok": false,
+      "error": "Cannot read properties of undefined (reading 'content')"
+    },
+    {
+      "name": "shape:relationships",
+      "ok": false,
+      "error": "assistant/message requires a message"
+    },
+    {
+      "name": "shape:seed",
+      "ok": false,
+      "error": "seed assistant/message at index 2 lacks an identified message"
+    },
+    {
+      "name": "shape:append",
+      "ok": true
+    },
+    {
+      "name": "shape:encode",
+      "ok": true
+    },
+    {
+      "name": "shape:derive",
+      "ok": true
+    },
+    {
+      "name": "shape:relationships",
+      "ok": false,
+      "error": "assistant/message does not match an open turn and step"
+    },
+    {
+      "name": "shape:seed",
+      "ok": false,
+      "error": "seed assistant/message at index 2 message must have model source"
+    },
+    {
+      "name": "shape:append",
+      "ok": true
+    },
+    {
+      "name": "shape:encode",
+      "ok": true
+    },
+    {
+      "name": "shape:derive",
+      "ok": true
+    },
+    {
+      "name": "shape:relationships",
+      "ok": true
+    },
+    {
+      "name": "shape:seed",
+      "ok": false,
+      "error": "seed assistant/message at index 2 message must have model source"
+    },
+    {
+      "name": "shape:append",
+      "ok": true
+    },
+    {
+      "name": "shape:encode",
+      "ok": true
+    },
+    {
+      "name": "shape:derive",
+      "ok": false,
+      "error": "Cannot read properties of undefined (reading 'content')"
+    },
+    {
+      "name": "shape:relationships",
+      "ok": false,
+      "error": "assistant/message requires a message"
+    },
+    {
+      "name": "shape:seed",
+      "ok": false,
+      "error": "seed assistant/message at index 2 lacks an identified message"
+    },
+    {
+      "name": "shape:append",
+      "ok": true
+    },
+    {
+      "name": "shape:encode",
+      "ok": true
+    },
+    {
+      "name": "shape:derive",
+      "ok": true
+    },
+    {
+      "name": "shape:relationships",
+      "ok": true
+    },
+    {
+      "name": "shape:seed",
+      "ok": false,
+      "error": "seed assistant/message at index 2 has invalid settlement fields"
+    },
+    {
+      "name": "shape:append",
+      "ok": true
+    },
+    {
+      "name": "shape:encode",
+      "ok": true
+    },
+    {
+      "name": "shape:derive",
+      "ok": true
+    },
+    {
+      "name": "shape:relationships",
+      "ok": true
+    },
+    {
+      "name": "shape:seed",
+      "ok": true
+    },
+    {
+      "name": "shape:append",
+      "ok": true
+    },
+    {
+      "name": "shape:encode",
+      "ok": false,
+      "error": "format v4 developer/message requires turn, step, and a developer message"
+    },
+    {
+      "name": "shape:derive",
+      "ok": false,
+      "error": "Cannot read properties of undefined (reading 'content')"
+    },
+    {
+      "name": "shape:relationships",
+      "ok": false,
+      "error": "format v4 developer/message requires turn, step, and a developer message"
+    },
+    {
+      "name": "shape:seed",
+      "ok": false,
+      "error": "seed developer/message at index 2 lacks an identified message"
+    },
+    {
+      "name": "shape:append",
+      "ok": true
+    },
+    {
+      "name": "shape:encode",
+      "ok": false,
+      "error": "developer/message turn must be a non-negative safe integer"
+    },
+    {
+      "name": "shape:derive",
+      "ok": true
+    },
+    {
+      "name": "shape:relationships",
+      "ok": false,
+      "error": "developer/message turn must be a non-negative safe integer"
+    },
+    {
+      "name": "shape:seed",
+      "ok": false,
+      "error": "seed developer/message at index 2 message has invalid source"
+    },
+    {
+      "name": "shape:append",
+      "ok": true
+    },
+    {
+      "name": "shape:encode",
+      "ok": false,
+      "error": "format v4 developer message requires id, role, content, and a producer-owned source"
+    },
+    {
+      "name": "shape:derive",
+      "ok": true
+    },
+    {
+      "name": "shape:relationships",
+      "ok": false,
+      "error": "format v4 developer message requires id, role, content, and a producer-owned source"
+    },
+    {
+      "name": "shape:seed",
+      "ok": false,
+      "error": "seed developer/message at index 2 message has invalid source"
+    },
+    {
+      "name": "shape:append",
+      "ok": true
+    },
+    {
+      "name": "shape:encode",
+      "ok": false,
+      "error": "format v4 developer/message requires turn, step, and a developer message"
+    },
+    {
+      "name": "shape:derive",
+      "ok": false,
+      "error": "Cannot read properties of undefined (reading 'content')"
+    },
+    {
+      "name": "shape:relationships",
+      "ok": false,
+      "error": "format v4 developer/message requires turn, step, and a developer message"
+    },
+    {
+      "name": "shape:seed",
+      "ok": false,
+      "error": "seed developer/message at index 2 lacks an identified message"
+    },
+    {
+      "name": "shape:append",
+      "ok": true
+    },
+    {
+      "name": "shape:encode",
+      "ok": true
+    },
+    {
+      "name": "shape:derive",
+      "ok": true
+    },
+    {
+      "name": "shape:relationships",
+      "ok": true
+    },
+    {
+      "name": "shape:seed",
+      "ok": true
+    },
+    {
+      "name": "shape:append",
+      "ok": true
+    },
+    {
+      "name": "shape:encode",
+      "ok": true
+    },
+    {
+      "name": "shape:derive",
+      "ok": true
+    },
+    {
+      "name": "shape:relationships",
+      "ok": true
+    },
+    {
+      "name": "shape:seed",
+      "ok": true
+    },
+    {
+      "name": "kind:append",
+      "ok": true
+    },
+    {
+      "name": "kind:encode",
+      "ok": true
+    },
+    {
+      "name": "kind:seed",
+      "ok": true
+    },
+    {
+      "name": "kind:append",
+      "ok": true
+    },
+    {
+      "name": "kind:encode",
+      "ok": true
+    },
+    {
+      "name": "kind:seed",
+      "ok": true
+    },
+    {
+      "name": "kind:append",
+      "ok": true
+    },
+    {
+      "name": "kind:encode",
+      "ok": true
+    },
+    {
+      "name": "kind:seed",
+      "ok": true
+    },
+    {
+      "name": "kind:append",
+      "ok": true
+    },
+    {
+      "name": "kind:encode",
+      "ok": true
+    },
+    {
+      "name": "kind:seed",
+      "ok": true
+    },
+    {
+      "name": "kind:append",
+      "ok": true
+    },
+    {
+      "name": "kind:encode",
+      "ok": true
+    },
+    {
+      "name": "kind:seed",
+      "ok": true
+    },
+    {
+      "name": "kind:append",
+      "ok": true
+    },
+    {
+      "name": "kind:encode",
+      "ok": true
+    },
+    {
+      "name": "kind:seed",
+      "ok": true
+    },
+    {
+      "name": "kind:append",
+      "ok": true
+    },
+    {
+      "name": "kind:encode",
+      "ok": true
+    },
+    {
+      "name": "kind:seed",
+      "ok": true
+    },
+    {
+      "name": "kind:append",
+      "ok": true
+    },
+    {
+      "name": "kind:encode",
+      "ok": true
+    },
+    {
+      "name": "kind:seed",
+      "ok": true
+    },
+    {
+      "name": "kind:append",
+      "ok": true
+    },
+    {
+      "name": "kind:encode",
+      "ok": true
+    },
+    {
+      "name": "kind:seed",
+      "ok": true
+    },
+    {
+      "name": "fixture:turn/start",
+      "ok": true
+    },
+    {
+      "name": "fixture:step/start",
+      "ok": true
+    },
+    {
+      "name": "fixture:system/message",
+      "ok": true
+    },
+    {
+      "name": "fixture:user/message U1",
+      "ok": true
+    },
+    {
+      "name": "fixture:assistant/message A1",
+      "ok": true
+    },
+    {
+      "name": "live:deriveMessages",
+      "ok": true
+    },
+    {
+      "name": "fixture:step/end",
+      "ok": true
+    },
+    {
+      "name": "fixture:turn/end",
+      "ok": true
+    }
+  ],
+  "sourceKinds": {
+    "user": {
+      "append": true,
+      "encode": true,
+      "seed": true,
+      "firstError": null
+    },
+    "compact-checkpoint": {
+      "append": true,
+      "encode": true,
+      "seed": true,
+      "firstError": null
+    },
+    "runtime-context": {
+      "append": true,
+      "encode": true,
+      "seed": true,
+      "firstError": null
+    },
+    "plugin:dsh-forge-context": {
+      "append": true,
+      "encode": true,
+      "seed": true,
+      "firstError": null
+    },
+    "plugin:acp-nudge": {
+      "append": true,
+      "encode": true,
+      "seed": true,
+      "firstError": null
+    },
+    "forge-context": {
+      "append": true,
+      "encode": true,
+      "seed": true,
+      "firstError": null
+    },
+    "memo-recall": {
+      "append": true,
+      "encode": true,
+      "seed": true,
+      "firstError": null
+    },
+    "model": {
+      "append": true,
+      "encode": true,
+      "seed": true,
+      "firstError": null
+    },
+    "system-prompt": {
+      "append": true,
+      "encode": true,
+      "seed": true,
+      "firstError": null
+    }
+  }
+}

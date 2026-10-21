@@ -1,0 +1,49 @@
+▶ official desktop Session and compaction regression
+  ✔ installed profile composes every installed guarded preset without replacing their other capabilities (20.624ms)
+  ✔ candidate survives ordinary traffic; public replay is idempotent and conflicts reject (15.3271ms)
+  ✔ new user input, pins and surface replacements refuse stale candidates (7.9392ms)
+  ✔ durability false or throw never becomes confirmed until a flush succeeds (2.9737ms)
+  ✔ NO_GAIN permits a revised shorter summary (3.8316ms)
+  ✔ three generations retain constraints, decisions and unresolved issues (7.0219ms)
+  ✔ reference errors identify the exact field and stay bounded in the plain Error message (54.025ms)
+  ✔ a step event inside the numeric span is rejected without writes; a checked body reference then commits (4.5128ms)
+  ✔ native Todo identity and boundary before span keep host task status and criteria (6.0853ms)
+  ✔ bounded Unicode pages reconstruct exact text; invalid and impossible budgets terminate (22.4755ms)
+  ✔ pins survive log reload and never create unknown session event types (5.2647ms)
+  ✔ pressure exhaustion pauses, unknown observes; summary cancellation is session-scoped (0.4845ms)
+  ✔ unreviewed manual and automatic compaction never touch history or call a model (1.079ms)
+  ✔ summary shape and provenance checks reject invalid references; evidence claims stay declared (0.2389ms)
+  ✔ real host tools: candidates → tool result → compact, paged reads and engine scope (17.671ms)
+  ✔ runtime delivery is cancellable until append, busy requests wait and notices replace safely (9.3123ms)
+  ✔ working budget is independent of 1M window, bounded by small-model capacity (0.341ms)
+  ✔ only confirmed receipts with real measured gain release maintenance; replay does not count twice (0.3022ms)
+  ✔ 25万 only reminds; one bounded finishing grace ends by step, deadline, completion or 35万 (0.9219ms)
+  ✔ failures retain bounded reason and step; invalid measurements cannot count as reclaimed tokens (0.1604ms)
+  ✔ stalls, failures, empty candidates, time and continuation budgets stop a noncooperating agent (0.2293ms)
+  ✔ pause cancels in-flight work, route changes and old generations cannot resume; 500K needs an explicit request (0.1071ms)
+  ✔ maintenance tool gate allows bounded context access but refuses writes, Todo completion, shell and subagents (0.1057ms)
+  ✔ ordinary standard, minimal, PTC and Cordis tasks automatically tidy without a project or a flow daemon (9.4253ms)
+  ✔ runtime reads host Todo state for grace, leaves finishing tools usable, and admits maintenance by fourth step (3.4322ms)
+  ✔ capacity disarms official goal without requiring Forge and preset switching stops old maintenance (3.5658ms)
+  ✔ runtime starts at a safe point, bounds noncompliance, replaces flow continuation, and invalidates cancelled messages (2.4039ms)
+  ✔ 350K pauses both engineering schedulers, 500K refuses automatic work but manual cleanup remains possible (1.7492ms)
+  ✔ user interruption and cancellation while model metadata awaits cannot revive old cleanup (1.3839ms)
+  ✔ real authored compact receipt and fresh host meter complete automatic maintenance (4.9648ms)
+  ✔ actual task bridge defers stopping and gates Todo before compatibility writes, including exhausted flow budget (6.9642ms)
+  ✔ real Cordis preset scope overrides stale Forge header and commits through its own engine (36.0988ms)
+  ✔ model tool reads a shadowed original by seq or cursor; candidate search and Unicode offsets are exact (28.6883ms)
+  ✔ preview shares the commit gate, keeps history untouched, and refuses a now-stale candidate (4.6341ms)
+  ✔ host verifies evidence hashes inside its workspace, records freshness and does not trust submitted validity (13.2603ms)
+  ✔ user-message retention requires user provenance, while status explains idle thresholds and gives only an advisory candidate (1.6021ms)
+  ✔ maintenance evidence tool computes scoped hashes without shell or log writes; commit rechecks modified files (8.8952ms)
+  ✔ candidate with active and completed stages is ongoing, never mislabeled stale or closed (2.8101ms)
+  ✔ optimizer mutation hooks bypass Forge and unknown scopes, other presets retain behavior (1.3335ms)
+✔ official desktop Session and compaction regression (1612.1783ms)
+ℹ tests 40
+ℹ suites 0
+ℹ pass 40
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1702.2931

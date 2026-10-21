@@ -1,0 +1,251 @@
+{
+  "generatedAt": "2026-10-08T14:07:04.901Z",
+  "steps": [
+    {
+      "step": "outline: baseline",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "read: workItem CC01",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "read: section summary",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "read: view=full page1",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "read: unknown id refuses",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "a19: stale expectedHash refused",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "a19: plan clean revision",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "a19: commit",
+      "ok": true,
+      "note": "[object Promise]"
+    },
+    {
+      "step": "a20: guard refuses id removal",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "a20: guard refuses deliverable rewording",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "a20: guard refuses id addition",
+      "ok": true,
+      "note": "[object Object]"
+    }
+  ],
+  "cases": {
+    "outline": {
+      "freshnessNoDigest": "unknown",
+      "summaryTokens": 118,
+      "workItems": [
+        "CC00",
+        "CC01",
+        "CC02",
+        "CC05"
+      ],
+      "budgets": {
+        "min": 800,
+        "max": 1500,
+        "workPackage": 2000
+      }
+    },
+    "read": {
+      "cc01Pages": 2,
+      "cc01TokensFirst": 76,
+      "deliverableSurvivedPaging": true,
+      "unknownId": "INVALID_SPAN"
+    },
+    "a19": {
+      "conflict": {
+        "code": "STALE_SNAPSHOT",
+        "hashesDiffer": true
+      },
+      "cleanCommit": {
+        "versions": 1,
+        "savedHash": "9a4668cc7e0ccdae93f50184572d01885b025301cac3066b71a3a6b65c2c929d",
+        "reason": "move finished stages into history"
+      },
+      "failedWrite": {
+        "threw": true,
+        "reverted": true
+      }
+    },
+    "a20": {
+      "idsPreserved": true,
+      "freshnessAfterRestructure": "stale",
+      "engineParserAgrees": true,
+      "guards": {
+        "removed": [
+          "work-item-ids-removed",
+          "deliverable-lost:CC01"
+        ],
+        "reworded": [
+          "deliverable-lost:CC05"
+        ],
+        "added": [
+          "work-item-ids-added"
+        ]
+      }
+    }
+  },
+  "exports": [
+    "AUTO_TIDY_RATIO",
+    "AutoTidy",
+    "BlueprintVault",
+    "CAPACITY_RATIO",
+    "CorpusCache",
+    "DEFAULT_CANDIDATE_LIMIT",
+    "DEFAULT_MAX_BLOCKS",
+    "DEFAULT_MAX_CHARS",
+    "DEFAULT_MAX_TOKENS",
+    "DEFAULT_MIN_STEP_GAP",
+    "DEFAULT_OUTPUT_RESERVE_TOKENS",
+    "DEFAULT_READ_BUDGET",
+    "DEFAULT_SAFETY_MARGIN_RATIO",
+    "DEFAULT_SEARCH_LIMIT",
+    "DEFAULT_WORK_BUDGET_TOKENS",
+    "ForgeCompactionEngine",
+    "ForgeContextError",
+    "ForgeContextPanelService",
+    "MAX_CANDIDATE_LIMIT",
+    "MAX_COMPACT_BATCH",
+    "MAX_SEARCH_LIMIT",
+    "MAX_SUMMARY_CHARS",
+    "MIN_GAIN_RATIO",
+    "MIN_GAIN_TOKENS",
+    "MIN_SUBSTANTIVE_USER_CHARS",
+    "NoGainMemory",
+    "OPTIMIZER_FEATURES",
+    "PAGE_CHAR_BUDGET",
+    "PREFER_TIDY_RATIO",
+    "PinStore",
+    "REMIND_RATIO",
+    "ReminderGate",
+    "SUMMARY_BUDGET_RATIO",
+    "SUMMARY_SCHEMA_VERSION",
+    "SUMMARY_TOKEN_BUDGET",
+    "TIDY_GRACE",
+    "TIDY_LIMITS",
+    "WORK_PACKAGE_TOKEN_BUDGET",
+    "ZERO_WRITE_REFUSALS",
+    "absent",
+    "admitCandidate",
+    "approxTokens",
+    "assessEvidence",
+    "attachmentPath",
+    "blockById",
+    "blueprintOutline",
+    "buildBlockIndex",
+    "buildStageIndex",
+    "bypassDecision",
+    "bypassMatrix",
+    "candidateDataDirs",
+    "capacityVerdict",
+    "classifyKnownError",
+    "classifyOperation",
+    "cleanupCompressionExchange",
+    "commitCompaction",
+    "compactBatchWithSummaries",
+    "compactOutcomeView",
+    "compactWithSummary",
+    "computeProtection",
+    "computeSnapshotId",
+    "computeSpanId",
+    "corpusHashOf",
+    "createBlueprintVault",
+    "createNoGainMemory",
+    "createPanelService",
+    "createPinStore",
+    "createReminderGate",
+    "default",
+    "defaultAttachmentRoot",
+    "dependencies",
+    "describeField",
+    "digestOf",
+    "digestStale",
+    "effectiveRatio",
+    "encodeLedgerPayload",
+    "estimateGain",
+    "extractContent",
+    "falselyCompleted",
+    "fingerprintEvidence",
+    "firstShadowableIndex",
+    "forgeExtension",
+    "getSharedPanelService",
+    "haltedPreserved",
+    "handshake",
+    "hashRequest",
+    "isAbortError",
+    "isSystemHead",
+    "issuedCandidate",
+    "joinParts",
+    "known",
+    "listCandidates",
+    "logVersionChanged",
+    "mayHaveWritten",
+    "parseBlueprint",
+    "parseContentAddress",
+    "parseQuery",
+    "pressureStage",
+    "previewCompaction",
+    "queueCompressionCleanup",
+    "readAll",
+    "readAttachmentRef",
+    "readBlueprint",
+    "readCompressionReceipt",
+    "readContextSnapshot",
+    "readForgeLiveState",
+    "readLedger",
+    "readLogVersion",
+    "readManifest",
+    "readPage",
+    "readPressure",
+    "readSpanUserInput",
+    "resolveAttachment",
+    "resolveCompactParams",
+    "resumePolicy",
+    "reviewSummary",
+    "revisionRefusals",
+    "searchSession",
+    "serializeSummary",
+    "sliceSafe",
+    "snapEnd",
+    "snapStart",
+    "spanHash",
+    "spansProtected",
+    "staleAgainstSurface",
+    "staleAgainstUserInput",
+    "statusReport",
+    "summarizeAttachments",
+    "summaryBlockId",
+    "supportsContextSnapshot",
+    "surfaceHashOf",
+    "throwIfRefused",
+    "unavailable",
+    "workBudget"
+  ]
+}

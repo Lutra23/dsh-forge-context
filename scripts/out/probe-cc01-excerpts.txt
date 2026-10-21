@@ -1,0 +1,442 @@
+
+==============================================================================
+== dsh-compaction  (176 lines, 60 in excerpt)
+==============================================================================
+   ···
+   41 | 	tail.forEach((seq, offset) => cache.indexBySeq.set(seq, processed + offset));
+   42 | 	cache.cutBalanced = cache.cutBalanced.concat(pendingCuts);
+   43 | 	cache.inProgressToolCalls = inProgressToolCalls;
+   44 | 	return cache;
+   45 | }
+   46 | /** Return balance state synchronized with the current session surface. */
+   47 | function balanceCache(session) {
+   48 | 	const surface = session.surface;
+   49 | 	const seqs = surface.nodes;
+   50 | 	const generation = surface.replaceGeneration;
+   51 | 	const cached = balanceCacheBySession.get(session);
+   52 | 	if (cached === void 0 || cached.generation !== generation || cached.cutBalanced.length - 1 > seqs.length) {
+   53 | 		const rebuilt = extendCache(session, {
+   54 | 			generation,
+   55 | 			cutBalanced: [true],
+   56 | 			indexBySeq: /* @__PURE__ */ new Map(),
+   57 | 			inProgressToolCalls: 0
+   ···
+   60 | 		return rebuilt;
+   61 | 	}
+   62 | 	if (cached.cutBalanced.length - 1 < seqs.length) return extendCache(session, cached, seqs);
+   63 | 	return cached;
+   64 | }
+   65 | /** Balance of the cut at a sequence's position plus offset, rejecting seqs outside current membership. */
+   66 | function cutBalance(cache, seq, offset) {
+   67 | 	const index = cache.indexBySeq.get(seq);
+   68 | 	const balanced = index === void 0 ? void 0 : cache.cutBalanced[index + offset];
+   69 | 	if (balanced === void 0) throw new Error(`tool-pairing balance: surface seq ${seq} not found`);
+   70 | 	return balanced;
+   71 | }
+   72 | /**
+   73 | * Whether the cut immediately before a current surface sequence is tool-pairing balanced.
+   74 | * @param session - session whose surface is checked.
+   75 | * @param seq - event sequence whose leading cut is checked.
+   76 | * @returns true when no unanswered tool call crosses the cut.
+   77 | * @throws when the seq is absent from the current surface, a surface sequence has no
+   78 | * matching log event, or a tool result has no preceding open call.
+   79 | */
+   80 | function toolPairingBalancedBefore(session, seq) {
+   81 | 	return cutBalance(balanceCache(session), seq, 0);
+   82 | }
+   83 | /**
+   84 | * Whether the cut immediately after a current surface sequence is tool-pairing balanced.
+   85 | * @param session - session whose surface is checked.
+   86 | * @param seq - event sequence whose trailing cut is checked.
+   87 | * @returns true when no unanswered tool call crosses the cut.
+   88 | * @throws when the seq is absent from the current surface, a surface sequence has no
+   89 | * matching log event, or a tool result has no preceding open call.
+   90 | */
+   91 | function toolPairingBalancedAfter(session, seq) {
+   92 | 	return cutBalance(balanceCache(session), seq, 1);
+   93 | }
+   94 | //#endregion
+   95 | //#region lib/types/checkpoint.js
+   96 | /**
+   97 | * Compaction checkpoint source: the correlated constructor and type
+   98 | * every backend uses for its replacement user message, plus the predicate that
+   99 | * recognizes persisted checkpoints.
+  100 | *
+  101 | * The seam itself lives in `@deepseek-ai/dsh-compaction`, which re-exports these
+  102 | * contracts; this module is a pure type/value/predicate outlet (no cordis
+
+==============================================================================
+== dsh-session  (1934 lines, 68 in excerpt)
+==============================================================================
+   ···
+ 1026 | }
+ 1027 | //#endregion
+ 1028 | //#region lib/types/index.js
+ 1029 | /**
+ 1030 | * Event-sourced session service: append-only session log, in-memory store, and
+ 1031 | * the derived LLM message history. Persistence is a plugin concern (subscribe
+ 1032 | * to `session/event`, drain on `session/flush`).
+ 1033 | *
+ 1034 | * @module @deepseek-ai/dsh-session
+ 1035 | */
+ 1036 | /** Validate and freeze one detached creation header in place. */
+ 1037 | function validateSessionHeader(id, input) {
+ 1038 | 	if (input === null || typeof input !== "object" || Array.isArray(input)) throw new Error("session header is not a plain JSON record");
+ 1039 | 	const record = input;
+ 1040 | 	if (Object.hasOwn(record, "seedLength")) throw new Error("session header has invalid field \"seedLength\"");
+ 1041 | 	if (record.version !== 4) throw new Error(`session header version must be 4, got ${String(record.version)}`);
+ 1042 | 	if (record.id !== id) throw new Error(`session header id "${String(record.id)}" does not match session id "${id}"`);
+   ···
+ 1431 | 	*   canonical surface contract (marker shape and eligibility, unique
+ 1432 | 	*   earlier source-event references, positional replacement validity, and complete
+ 1433 | 	*   shadowed-node coverage). One iterative pass reads, validates, and
+ 1434 | 	*   copies each nested value once, so a stateful getter cannot supply one value
+ 1435 | 	*   to validation and another to storage. The event log is the durable source
+ 1436 | 	*   of truth, so a bad event fails at the append site rather than later during
+ 1437 | 	*   a backend flush. A synchronous internal dispatch validation failure or an
+ 1438 | 	*   append reentered while this acceptance/publication boundary is open also
+ 1439 | 	*   rejects before the log changes.
+ 1440 | 	*/
+ 1441 | 	append(type, data, ...opts) {
+ 1442 | 		const surfaceOpts = opts[0];
+ 1443 | 		const surfaceMetadata = {
+ 1444 | 			...surfaceOpts?.sourceEventSeqs === void 0 ? {} : { sourceEventSeqs: surfaceOpts.sourceEventSeqs },
+ 1445 | 			...surfaceOpts?.surfaceOp === void 0 ? {} : { surfaceOp: surfaceOpts.surfaceOp }
+ 1446 | 		};
+ 1447 | 		const dataSnapshot = snapshotJsonValue(data);
+   ···
+ 1814 | 			invokeContainedSessionObservers(this.ctx, "session/disposed", entry.id, callbackArgs, callbacks);
+ 1815 | 		} catch (error) {
+ 1816 | 			this.ctx.logger.warn(`session "${entry.id}": session/disposed dispatch threw: ${String(error)}`);
+ 1817 | 		}
+ 1818 | 	}
+ 1819 | 	/**
+ 1820 | 	* Dispatch the awaited `session/flush` durability checkpoint for `session`,
+ 1821 | 	* with the carrier captured at {@link enter}. THE flush entry point: the
+ 1822 | 	* store owns the carrier, so callers (the checkpoint policy's per-request
+ 1823 | 	* barrier, goal-round-driver's idle checkpoint, teardown drains, and consumers
+ 1824 | 	* that flush themselves before reading storage) must come through here
+ 1825 | 	* rather than dispatch a raw `ctx.parallel('session/flush', …)` — one owner,
+ 1826 | 	* one spelling, and the scoped-dispatch invariant can pin it.
+ 1827 | 	* @param session - the session whose buffered events must reach durable storage.
+ 1828 | 	* @returns whether at least one durability listener participated, after every
+ 1829 | 	*   listener has settled successfully.
+ 1830 | 	* @throws the first registered listener failure after every listener settles.
+ 1831 | 	*/
+ 1832 | 	async flush(session) {
+ 1833 | 		const { carrier } = this.liveEntryFor(session);
+ 1834 | 		const callbackArgs = [session];
+ 1835 | 		const callbacks = collectSessionCallbacks(this.ctx, [
+ 1836 | 			carrier,
+ 1837 | 			"session/flush",
+ 1838 | 			session
+ 1839 | 		]);
+ 1840 | 		const failure = (await Promise.allSettled(callbacks.map((callback) => {
+ 1841 | 			try {
+ 1842 | 				return callback(...callbackArgs);
+ 1843 | 			} catch (error) {
+ 1844 | 				return Promise.reject(error);
+ 1845 | 			}
+ 1846 | 		}))).find((result) => result.status === "rejected");
+ 1847 | 		if (failure !== void 0) throw failure.reason;
+
+==============================================================================
+== dsh-session-persistence  (270 lines, 126 in excerpt)
+==============================================================================
+   ···
+   47 | 	constructor(sessionId) {
+   48 | 		super(`session "${sessionId}" is already owned by an active write handle`);
+   49 | 		this.sessionId = sessionId;
+   50 | 		this.name = "SessionAlreadyOwnedError";
+   51 | 	}
+   52 | };
+   53 | /** A mutation (`append`/`flush`) was called on a read handle. */
+   54 | var SessionReadOnlyError = class extends Error {
+   55 | 	sessionId;
+   56 | 	/**
+   57 | 	* @param sessionId - the session the read handle observes.
+   58 | 	* @param operation - the refused mutating operation name.
+   59 | 	*/
+   60 | 	constructor(sessionId, operation) {
+   61 | 		super(`session "${sessionId}": ${operation} is not available on a read handle`);
+   62 | 		this.sessionId = sessionId;
+   63 | 		this.name = "SessionReadOnlyError";
+   64 | 	}
+   65 | };
+   66 | /**
+   67 | * A write handle's ownership is permanently gone: its lease expired, a renewal
+   68 | * failed, or the durable ownership record no longer names this handle. The
+   69 | * handle never re-acquires ownership — close it and reopen for write.
+   70 | *
+   71 | * Declared for the cross-process lease layer; the shipped in-process backends
+   72 | * never throw it yet.
+   73 | */
+   74 | var SessionOwnershipLostError = class extends Error {
+   75 | 	sessionId;
+   76 | 	/** @param sessionId - the session whose write ownership this handle lost. */
+   77 | 	constructor(sessionId) {
+   78 | 		super(`session "${sessionId}": write ownership was lost; close this handle and reopen`);
+   79 | 		this.sessionId = sessionId;
+   80 | 		this.name = "SessionOwnershipLostError";
+   81 | 	}
+   82 | };
+   83 | /** An operation was called on a handle after `close()` was called. */
+   84 | var SessionHandleClosedError = class extends Error {
+   85 | 	sessionId;
+   86 | 	/**
+   87 | 	* @param sessionId - the session the closed handle addressed.
+   88 | 	* @param operation - the refused operation name.
+   89 | 	*/
+   90 | 	constructor(sessionId, operation) {
+   91 | 		super(`session "${sessionId}": ${operation} on a closed handle`);
+   92 | 		this.sessionId = sessionId;
+   93 | 		this.name = "SessionHandleClosedError";
+   ···
+  138 | 	return version > SESSION_FORMAT_VERSION ? `session "${id}" uses log format v${version}, but this harness reads only v${SESSION_FORMAT_VERSION}: the log was written by a newer harness — upgrade the harness to open it` : `session "${id}" uses log format v${version}, older than the supported v${SESSION_FORMAT_VERSION}, and this build ships no upgrade path for it`;
+  139 | }
+  140 | //#endregion
+  141 | //#region lib/types/storage-contract.js
+  142 | /**
+  143 | * Backend-shared storage validation: the version gate, the fail-closed event
+  144 | * vocabulary, append-batch materialization, and contiguity — one place so
+  145 | * every backend refuses the same inputs identically.
+  146 | * @module @deepseek-ai/dsh-session-persistence/storage-contract
+  147 | */
+  148 | /** Build a format refusal that points at the raw artifact when the backend has one. */
+  149 | function unsupported(reason, location) {
+  150 | 	return new SessionFormatUnsupportedError(location === void 0 ? reason : `${reason} (raw log: ${location.path})`, location);
+  151 | }
+  152 | /**
+  153 | * Refuse stored metadata that is not bound to the requested session id.
+  154 | * @param id - the requested session id.
+   ···
+  205 | 	const snapshot = snapshotJsonValue(header);
+  206 | 	if (snapshot === void 0) throw new TypeError("session metadata must be losslessly JSON-serializable");
+  207 | 	if (!Number.isSafeInteger(snapshot.createdAt) || snapshot.createdAt < 0) throw new TypeError("session metadata createdAt must be a non-negative safe integer");
+  208 | 	return snapshot;
+  209 | }
+  210 | /**
+  211 | * Validate and deep-snapshot one append batch in a single traversal, so the
+  212 | * checked value is exactly the value persisted (a check followed by a copy
+  213 | * could reread accessors into a different record).
+  214 | * @param events - the caller's batch.
+  215 | * @returns the detached lossless-JSON batch.
+  216 | * @throws {TypeError} when any event data is not losslessly JSON-serializable.
+  217 | */
+  218 | function materializeAppendBatch(events) {
+  219 | 	const batch = snapshotJsonValue(events);
+  220 | 	if (batch === void 0) throw new TypeError("session event batch is not losslessly JSON-serializable because it contains non-JSON-serializable data");
+  221 | 	return batch;
+   ···
+  224 | * Refuse a batch that does not contiguously continue the stored log.
+  225 | * @param id - the session the batch belongs to.
+  226 | * @param events - the batch, in seq order.
+  227 | * @param cursor - the stored next-seq.
+  228 | */
+  229 | function assertContiguous(id, events, cursor) {
+  230 | 	for (const [index, event] of events.entries()) if (event.seq !== cursor + index) throw new Error(`append seq mismatch for "${id}": expected ${cursor + index} at index ${index}, got ${event.seq}`);
+  231 | }
+  232 | //#endregion
+  233 | //#region lib/types/index.js
+  234 | /**
+  235 | * Durable session-persistence Service Definition (`ctx.sessionPersistence`). Backends store
+  236 | * {@link SessionEvent}s as the event-sourced log and carry non-replayable
+  237 | * {@link SessionHeader} metadata separately; callers address one stored
+  238 | * session through a {@link SessionHandle} obtained from `create`/`open`.
+  239 | * @module @deepseek-ai/dsh-session-persistence
+  240 | */
+  241 | /**
+  242 | * Durable append-only session storage addressed through per-session handles.
+  243 | *
+  244 | * Storage semantics shared by every backend: events are contiguous from seq 0
+  245 | * and never rewritten; a torn physical tail is never returned to a reader and
+  246 | * is truncated by the write path before its first append; reads validate
+  247 | * current-format records only and refuse unknown vocabulary fail-closed.
+  248 | * `append` persists best-effort; `flush` — per handle or service-wide — is
+  249 | * the durability barrier.
+  250 | *
+  251 | * Visibility: a created session is observable through `stat`/`list`/`open`
+  252 | * in this process from the moment `create` resolves, even while a backend
+  253 | * defers physical materialization (a pure optimization); other processes see
+  254 | * the session only once it materializes, and a session that never
+  255 | * materialized before a crash never existed. `SessionHandle.flush` forces
+  256 | * materialization.
+  257 | *
+  258 | * Freshness: once an `append` or `flush` resolves, reads started afterwards
+  259 | * on this backend instance observe at least that prefix.
+  260 | */
+  261 | var SessionPersistence = class extends Service {
+  262 | 	/** Process-local instance identity, stable through Context proxies and distinct after service replacement. */
+  263 | 	identity = Symbol("sessionPersistence");
+  264 | 	constructor(ctx) {
+  265 | 		super(ctx, "sessionPersistence");
+  266 | 	}
+  267 | };
+  268 | //#endregion
+
+==============================================================================
+== dsh-compaction-basic  (1028 lines, 157 in excerpt)
+==============================================================================
+   ···
+  431 | 		end: surfaceNodes[keepFromIdx - 1]
+  432 | 	};
+  433 | }
+  434 | /**
+  435 | * Run the single compaction transaction over one selected positional span.
+  436 | * Selection and validation are read-only. Idle/log validation and
+  437 | * `compaction/start` are synchronously adjacent, so the durable opening marker is
+  438 | * the compaction lock before summarization yields. Every later failure makes
+  439 | * exactly one `compaction/end` attempt; a failed close deliberately leaves the
+  440 | * unmatched start detectable.
+  441 | * @param dependencies - conversation meter and dynamically dispatched summarizer hook.
+  442 | * @param session - session whose surface is mutated.
+  443 | * @param start - inclusive first surface-node seq.
+  444 | * @param end - inclusive last surface-node seq.
+  445 | * @param agent - agent used by the summarizer.
+  446 | * @param options - bracket owner, stability rule, and optional durability checkpoint.
+  447 | * @param signal - optional summarization cancellation signal.
+  448 | * @returns the successful durable compaction result.
+  449 | */
+   ···
+  463 | 	const compactionId = CompactionId(randomUUID());
+  464 | 	const lifecycle = {
+  465 | 		compactionId,
+  466 | 		...options.sourceCommandId === void 0 ? {} : { sourceCommandId: options.sourceCommandId },
+  467 | 		turn: owner
+  468 | 	};
+  469 | 	const startEvent = session.append("compaction/start", lifecycle);
+  470 | 	const assertStable = options.stability === "whole-surface" ? assertWholeSurfaceUnchanged : assertSelectedSpanStable;
+  471 | 	let failure;
+  472 | 	let flushFailure;
+  473 | 	let result;
+  474 | 	let closed = false;
+  475 | 	let closing = false;
+  476 | 	let stage = "summary";
+  477 | 	try {
+  478 | 		const summarized = await summarizeCompaction(dependencies, prepareCompaction(dependencies, session, selection), agent, compactionId, options.sourceCommandId, assertStable, signal);
+  479 | 		if (options.owner === null) signal?.throwIfAborted();
+  480 | 		assertStable(dependencies, session, summarized);
+  481 | 		stage = "commit";
+  482 | 		const pending = commitCompactionBody(session, startEvent, summarized);
+  483 | 		closing = true;
+  484 | 		const endEvent = session.append("compaction/end", lifecycle);
+  485 | 		closed = true;
+  486 | 		result = completeCompaction(pending, endEvent);
+  487 | 	} catch (error) {
+  488 | 		failure = {
+  489 | 			error,
+  490 | 			stage: closing ? "commit" : stage
+  491 | 		};
+  492 | 		if (!closing) {
+  493 | 			closing = true;
+  494 | 			try {
+  495 | 				session.append("compaction/end", {
+  496 | 					...lifecycle,
+  497 | 					error: errorChain(error)
+  498 | 				});
+  499 | 				closed = true;
+  500 | 			} catch (closeError) {
+  501 | 				failure = {
+  502 | 					error: closeError,
+  503 | 					stage: "commit"
+  504 | 				};
+  505 | 			}
+  506 | 		}
+  507 | 	}
+  508 | 	if (closed && options.flush !== void 0) try {
+  509 | 		await options.flush();
+  510 | 	} catch (error) {
+  511 | 		flushFailure = error;
+  512 | 	}
+  513 | 	if (options.owner === null) signal?.throwIfAborted();
+  514 | 	if (failure !== void 0) {
+  515 | 		if (options.owner === null) throwManualFailure(failure);
+  516 | 		throw failure.error;
+  517 | 	}
+  518 | 	if (flushFailure !== void 0) throw new ManualCompactionError("persistence", "manual compaction durability checkpoint failed", { cause: flushFailure });
+  519 | 	/* v8 ignore next -- every path without a result records and throws a failure above. */
+  520 | 	if (result === void 0) throw new Error("compaction committed without a result");
+  521 | 	return result;
+  522 | }
+  523 | /** Classify one closed manual attempt without weakening cancellation precedence. */
+  524 | function throwManualFailure(failure) {
+  525 | 	if (failure.stage === "commit") throw new ManualCompactionError("commit", "manual compaction did not commit cleanly", { cause: failure.error });
+  526 | 	if (failure.error instanceof SurfaceChangedError) throw new ManualCompactionError("changed", "the compacted history changed during manual compaction", { cause: failure.error });
+  527 | 	throw new ManualCompactionError("summary", "manual compaction could not produce a smaller summary", { cause: failure.error });
+  528 | }
+   ···
+  628 | function commitCompactionBody(session, startEvent, summarized) {
+  629 | 	const { start, end, shadowedSeqs, shadowedTokenCount, summary, provider, model, maxTokens, usage, checkpointMessage } = summarized;
+  630 | 	const callRecord = summarized.llmStreamCall === true ? {
+  631 | 		rawOutput: summarized.rawOutput,
+  632 | 		llmStreamCall: true
+  633 | 	} : summarized.rawOutput === void 0 ? {} : { rawOutput: summarized.rawOutput };
+  634 | 	const summaryEvent = session.append("compaction/summary", {
+  635 | 		compactionId: startEvent.data.compactionId,
+  636 | 		...startEvent.data.sourceCommandId === void 0 ? {} : { sourceCommandId: startEvent.data.sourceCommandId },
+  637 | 		summary,
+  638 | 		...callRecord,
+  639 | 		shadowedRange: {
+  640 | 			start,
+  641 | 			end
+  642 | 		},
+  643 | 		shadowedSeqs: [...shadowedSeqs],
+  644 | 		shadowedTokenCount,
+   ···
+  710 | 	let compactionEntryStateKnown = false;
+  711 | 	let latestEndSeedSeq;
+  712 | 	for (let seq = session.seq - 1; seq >= 0; seq -= 1) {
+  713 | 		const event = session.eventAt(SessionSeq(seq));
+  714 | 		if (latestEndSeedSeq === void 0 && event.type === "session/end-seed") latestEndSeedSeq = event.seq;
+  715 | 		if (!compactionEntryStateKnown) {
+  716 | 			if (event.type === "compaction/start") {
+  717 | 				unmatchedCompactionStart = event;
+  718 | 				compactionEntryStateKnown = true;
+  719 | 			} else if (event.type === "compaction/end") compactionEntryStateKnown = true;
+  720 | 		}
+  721 | 		if (!openTurnStateKnown) {
+  722 | 			if (event.type === "turn/start") {
+  723 | 				openTurn = event.data.turn;
+  724 | 				openTurnStateKnown = true;
+  725 | 			} else if (event.type === "turn/end") openTurnStateKnown = true;
+  726 | 		}
+  727 | 		if (openTurnStateKnown && compactionEntryStateKnown && latestEndSeedSeq !== void 0) break;
+  728 | 	}
+  729 | 	return {
+   ···
+  992 | 					const range = selectCompactableRange(agent.session, this.ctx.tokenMeter.measure(agent.session), 0);
+  993 | 					if (range === null) return null;
+  994 | 					return await compactSurfaceRegion(this.regionDependencies(), agent.session, range.start, range.end, agent, {
+  995 | 						owner: null,
+  996 | 						stability: "selected-span",
+  997 | 						...sourceCommandId === void 0 ? {} : { sourceCommandId },
+  998 | 						flush: async () => {
+  999 | 							await this.ctx.sessions.flush(agent.session);
+ 1000 | 						}
+ 1001 | 					}, operationSignal);
+ 1002 | 				} catch (error) {
+ 1003 | 					if (agentSignal.aborted && operationSignal.reason === agentSignal.reason) throw new ManualCompactionError("cancelled", "manual compaction was cancelled", { cause: error });
+ 1004 | 					operationSignal.throwIfAborted();
+ 1005 | 					throw error;
+ 1006 | 				}
+ 1007 | 			});
+ 1008 | 		} catch (error) {
+ 1009 | 			throw new ManualCompactionError("busy", "manual compaction requires an idle agent with no waking queued work", { cause: error });
+   ···
+ 1011 | 	}
+ 1012 | 	/** Bind the effective token meter and dynamically dispatched summarizer hook. */
+ 1013 | 	regionDependencies() {
+ 1014 | 		return {
+ 1015 | 			meter: this.ctx.tokenMeter,
+ 1016 | 			summarize: (input, owner, abort) => this.summarize(input, owner, abort),
+ 1017 | 			recover: (error, agent, sourceEventSeqs, signal) => this.ctx.waterfall("compaction/summary-error", {
+ 1018 | 				session: agent.session,
+ 1019 | 				sourceEventSeqs,
+ 1020 | 				error,
+ 1021 | 				...signal === void 0 ? {} : { signal }
+ 1022 | 			}, () => false)
+ 1023 | 		};
+ 1024 | 	}
+ 1025 | };
+ 1026 | //#endregion
+ 1027 | export { BasicCompactionEngine, BasicCompactionEngine as default };

@@ -1,0 +1,181 @@
+{
+  "generatedAt": "2026-10-08T04:24:26.125Z",
+  "syntheticOnly": true,
+  "modelRequests": 0,
+  "cases": [
+    {
+      "name": "candidate invalidates on ordinary assistant traffic",
+      "snapshotUnchanged": true,
+      "before": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "after": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "result": {
+        "error": "STALE_SNAPSHOT",
+        "message": "this candidate is not currently listed for this snapshot"
+      }
+    },
+    {
+      "name": "native Todo mapping loses completion, blocked status and persistent identity",
+      "focusTaskId": 102,
+      "stage": {
+        "items": [
+          {
+            "id": 1,
+            "label": "#1 finished",
+            "status": "completed",
+            "stage": "upcoming",
+            "focused": false,
+            "collapsible": false
+          },
+          {
+            "id": 2,
+            "label": "#2 active",
+            "status": "in_progress",
+            "stage": "current",
+            "focused": false,
+            "collapsible": false
+          },
+          {
+            "id": 3,
+            "label": "#3 paused work [blocked]",
+            "status": "pending",
+            "stage": "upcoming",
+            "focused": false,
+            "collapsible": false
+          }
+        ],
+        "current": {
+          "id": 2,
+          "label": "#2 active",
+          "status": "in_progress",
+          "stage": "current",
+          "focused": false,
+          "collapsible": false
+        },
+        "halted": [],
+        "unbound": false,
+        "unavailableReason": null
+      }
+    },
+    {
+      "name": "blueprint revise assigns to immutable module namespace",
+      "extensible": false,
+      "result": {
+        "error": "TypeError",
+        "message": "Cannot assign to property '__blueprintVaults' of [object Module]"
+      },
+      "engineWrites": 0
+    },
+    {
+      "name": "read ignores requested maxTokens on first page",
+      "requestedMaxTokens": 100,
+      "returnedChars": 115000,
+      "pagesAssembled": 29,
+      "nextCursor": null
+    },
+    {
+      "name": "successful compact cannot be replayed through public API",
+      "firstReceipt": {
+        "operationId": "replay",
+        "requestHash": "0ebf21063e1afd9416556647407084588298860dd82d384f6a78ab6d652a7802",
+        "candidateId": "cand:0520b0381b14",
+        "snapshotId": "snap:bd0b813439a8c5d3",
+        "beforeSeq": 22,
+        "afterSeq": 26,
+        "status": "committed",
+        "durability": "confirmed",
+        "compactionId": "ff2ce579-9845-4eef-9e2a-fd4e1615f701",
+        "shadowedRange": {
+          "start": 4,
+          "end": 13
+        },
+        "shadowedSeqs": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "shadowedTokenCount": 7860
+      },
+      "second": {
+        "error": "STALE_SNAPSHOT",
+        "message": "the snapshot this candidate came from is no longer current"
+      }
+    },
+    {
+      "name": "unconfirmed durability becomes confirmed on transaction replay without flush",
+      "first": {
+        "status": "needs-reconciliation",
+        "durability": "unconfirmed"
+      },
+      "second": {
+        "status": "committed",
+        "durability": "confirmed"
+      },
+      "flushCalls": 1
+    },
+    {
+      "name": "no-gain caches source instead of source plus summary",
+      "first": {
+        "error": "NO_GAIN",
+        "message": "the compaction would not reclaim enough to be worth it"
+      },
+      "shorter": {
+        "error": "NO_GAIN",
+        "message": "this exact span was already evaluated as no-gain; a changed span gets a fresh verdict"
+      },
+      "withoutPoisonedCache": "committed"
+    },
+    {
+      "name": "shared production service lacks pressure source and summary delivery",
+      "status": {
+        "state": "unavailable",
+        "reason": "压力计量未接线（宿主适配在 CC08 提供）"
+      },
+      "requestDelivered": null,
+      "pending": 1
+    },
+    {
+      "name": "second compaction may discard retained constraints of previous summary",
+      "first": "committed",
+      "second": "committed",
+      "retainedRequirementInLiveContext": false,
+      "originalStillInLog": true
+    },
+    {
+      "name": "CRLF blueprint outline hash cannot be used by revision plan",
+      "result": {
+        "error": "STALE_SNAPSHOT",
+        "message": "the document changed since it was read; refusing to overwrite"
+      }
+    }
+  ]
+}

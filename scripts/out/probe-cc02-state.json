@@ -1,0 +1,450 @@
+{
+  "generatedAt": "2026-10-08T14:06:55.228Z",
+  "steps": [
+    {
+      "step": "cc02-a06: turn/start",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc02-a06: step/start",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc02-a06: system/message",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc02-a06: user/message U1",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc02-a06: todo/write + forge/task-boundary",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc02-a06: memo-recall snapshot",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc02-a06: assistant/message",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc02-a07: turn/start",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc02-a07: step/start",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc02-a07: system/message",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc02-a07: user/message U1",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc02-a07: todo/write + forge/task-boundary",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc02-a07: memo-recall snapshot",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc02-a07: assistant/message",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc02-a08: turn/start",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc02-a08: step/start",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc02-a08: system/message",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc02-a08: user/message U1",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc02-a08: todo/write + forge/task-boundary",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc02-a08: memo-recall snapshot",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc02-a08: assistant/message",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc02-a10: turn/start",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc02-a10: step/start",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc02-a10: system/message",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc02-a10: user/message U1",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc02-a10: todo/write + forge/task-boundary",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc02-a10: memo-recall snapshot",
+      "ok": true,
+      "note": "[object Object]"
+    },
+    {
+      "step": "cc02-a10: assistant/message",
+      "ok": true,
+      "note": "[object Object]"
+    }
+  ],
+  "cases": {
+    "a06": {
+      "counts": {
+        "finished": 1,
+        "current": 1,
+        "upcoming": 3,
+        "halted": 1
+      },
+      "current": {
+        "id": null,
+        "status": "doing"
+      },
+      "collapsible": [
+        null
+      ],
+      "halted": [
+        {
+          "id": null,
+          "status": "blocked"
+        }
+      ],
+      "detectedUpgrades": [],
+      "haltedPreservedAfterUpgrade": false
+    },
+    "a07": {
+      "beforeCurrent": {
+        "id": null,
+        "status": "doing"
+      },
+      "afterCurrent": {
+        "id": null,
+        "status": "doing"
+      },
+      "idsPreserved": true,
+      "newlyCollapsible": [
+        null,
+        null
+      ],
+      "falselyCompleted": []
+    },
+    "a08": {
+      "userAdmissionSeq": {
+        "state": "known",
+        "value": 3
+      },
+      "staleAfterTodoOnly": false,
+      "staleAfterRealUser": true,
+      "staleAfterMemoInjection": false,
+      "surfaceStaleAfterMemo": true
+    },
+    "a10": {
+      "liveMemo": {
+        "state": "known",
+        "value": {
+          "boundaryKey": "bk-cc02",
+          "seq": 5
+        }
+      },
+      "liveProtectedReasons": [
+        "memo-snapshot",
+        "recent-tail"
+      ],
+      "memoStillOnSurface": false,
+      "afterMemo": {
+        "state": "absent"
+      },
+      "retiredSeqProtectedAfter": false,
+      "surfaceGrew": 4
+    },
+    "a18": [
+      {
+        "path": "C:/artifacts/unchanged.ts",
+        "validity": "current",
+        "detail": "artefact unchanged since acceptance"
+      },
+      {
+        "path": "C:/artifacts/changed.ts",
+        "validity": "expired",
+        "detail": "artefact changed since acceptance; the acceptance stands as history but must be re-verified"
+      },
+      {
+        "path": "C:/artifacts/gone.ts",
+        "validity": "unreadable",
+        "detail": "artefact cannot be read now"
+      },
+      {
+        "path": "C:/artifacts/nohash.ts",
+        "validity": "unhashed",
+        "detail": "accepted without a content hash; nothing to compare"
+      }
+    ],
+    "a23Isolation": {
+      "note": "noManifest/oldProtocol/deadPort ran with the profile fallback removed"
+    },
+    "a23": {
+      "candidateDataDirs": [
+        "C:\\Users\\szou5\\AppData\\Local\\Temp\\cc02-moacqk\\empty",
+        "C:\\Users\\szou5\\.dsh\\profiles\\desktop\\node_modules\\@dsh-external\\dsh-project-forge\\data"
+      ],
+      "profileDir": "C:\\Users\\szou5\\.dsh\\profiles\\desktop",
+      "noManifest": {
+        "state": "unavailable",
+        "reason": "no forge data directory is known"
+      },
+      "oldProtocol": {
+        "state": "unavailable",
+        "reason": "engine speaks protocol 1, this plugin requires 2"
+      },
+      "deadPort": {
+        "state": "unavailable",
+        "reason": "engine unreachable (fetch failed)"
+      },
+      "supportsContextSnapshotOnOldEngine": false,
+      "scopeRefusal": {
+        "state": "unavailable",
+        "reason": "task.sync refused: FORBIDDEN: session is bound to a project outside this scope"
+      },
+      "real": {
+        "pluginVersion": "0.4.0-local.1",
+        "capabilities": {
+          "protocolVersion": 2,
+          "taskPolicy": 1,
+          "taskHandoff": 1,
+          "taskSync": 2,
+          "flowLock": 1,
+          "blueprintVersions": 1,
+          "cancel": true,
+          "receipts": true,
+          "panel": true,
+          "traceModes": [
+            "static",
+            "registry-assisted"
+          ]
+        }
+      },
+      "realLive": {
+        "state": "known",
+        "value": {
+          "projectId": {
+            "state": "known",
+            "value": "ptfyr"
+          },
+          "projectEventRevision": {
+            "state": "known",
+            "value": 74
+          },
+          "bindingRevision": {
+            "state": "known",
+            "value": 1
+          },
+          "focusTaskId": {
+            "state": "absent"
+          },
+          "criteria": {
+            "state": "absent"
+          },
+          "evidence": {
+            "state": "absent"
+          },
+          "dependencies": {
+            "state": "absent"
+          },
+          "runStatus": {
+            "state": "absent"
+          }
+        }
+      }
+    }
+  },
+  "exports": [
+    "AUTO_TIDY_RATIO",
+    "AutoTidy",
+    "BlueprintVault",
+    "CAPACITY_RATIO",
+    "CorpusCache",
+    "DEFAULT_CANDIDATE_LIMIT",
+    "DEFAULT_MAX_BLOCKS",
+    "DEFAULT_MAX_CHARS",
+    "DEFAULT_MAX_TOKENS",
+    "DEFAULT_MIN_STEP_GAP",
+    "DEFAULT_OUTPUT_RESERVE_TOKENS",
+    "DEFAULT_READ_BUDGET",
+    "DEFAULT_SAFETY_MARGIN_RATIO",
+    "DEFAULT_SEARCH_LIMIT",
+    "DEFAULT_WORK_BUDGET_TOKENS",
+    "ForgeCompactionEngine",
+    "ForgeContextError",
+    "ForgeContextPanelService",
+    "MAX_CANDIDATE_LIMIT",
+    "MAX_COMPACT_BATCH",
+    "MAX_SEARCH_LIMIT",
+    "MAX_SUMMARY_CHARS",
+    "MIN_GAIN_RATIO",
+    "MIN_GAIN_TOKENS",
+    "MIN_SUBSTANTIVE_USER_CHARS",
+    "NoGainMemory",
+    "OPTIMIZER_FEATURES",
+    "PAGE_CHAR_BUDGET",
+    "PREFER_TIDY_RATIO",
+    "PinStore",
+    "REMIND_RATIO",
+    "ReminderGate",
+    "SUMMARY_BUDGET_RATIO",
+    "SUMMARY_SCHEMA_VERSION",
+    "SUMMARY_TOKEN_BUDGET",
+    "TIDY_GRACE",
+    "TIDY_LIMITS",
+    "WORK_PACKAGE_TOKEN_BUDGET",
+    "ZERO_WRITE_REFUSALS",
+    "absent",
+    "admitCandidate",
+    "approxTokens",
+    "assessEvidence",
+    "attachmentPath",
+    "blockById",
+    "blueprintOutline",
+    "buildBlockIndex",
+    "buildStageIndex",
+    "bypassDecision",
+    "bypassMatrix",
+    "candidateDataDirs",
+    "capacityVerdict",
+    "classifyKnownError",
+    "classifyOperation",
+    "cleanupCompressionExchange",
+    "commitCompaction",
+    "compactBatchWithSummaries",
+    "compactOutcomeView",
+    "compactWithSummary",
+    "computeProtection",
+    "computeSnapshotId",
+    "computeSpanId",
+    "corpusHashOf",
+    "createBlueprintVault",
+    "createNoGainMemory",
+    "createPanelService",
+    "createPinStore",
+    "createReminderGate",
+    "default",
+    "defaultAttachmentRoot",
+    "dependencies",
+    "describeField",
+    "digestOf",
+    "digestStale",
+    "effectiveRatio",
+    "encodeLedgerPayload",
+    "estimateGain",
+    "extractContent",
+    "falselyCompleted",
+    "fingerprintEvidence",
+    "firstShadowableIndex",
+    "forgeExtension",
+    "getSharedPanelService",
+    "haltedPreserved",
+    "handshake",
+    "hashRequest",
+    "isAbortError",
+    "isSystemHead",
+    "issuedCandidate",
+    "joinParts",
+    "known",
+    "listCandidates",
+    "logVersionChanged",
+    "mayHaveWritten",
+    "parseBlueprint",
+    "parseContentAddress",
+    "parseQuery",
+    "pressureStage",
+    "previewCompaction",
+    "queueCompressionCleanup",
+    "readAll",
+    "readAttachmentRef",
+    "readBlueprint",
+    "readCompressionReceipt",
+    "readContextSnapshot",
+    "readForgeLiveState",
+    "readLedger",
+    "readLogVersion",
+    "readManifest",
+    "readPage",
+    "readPressure",
+    "readSpanUserInput",
+    "resolveAttachment",
+    "resolveCompactParams",
+    "resumePolicy",
+    "reviewSummary",
+    "revisionRefusals",
+    "searchSession",
+    "serializeSummary",
+    "sliceSafe",
+    "snapEnd",
+    "snapStart",
+    "spanHash",
+    "spansProtected",
+    "staleAgainstSurface",
+    "staleAgainstUserInput",
+    "statusReport",
+    "summarizeAttachments",
+    "summaryBlockId",
+    "supportsContextSnapshot",
+    "surfaceHashOf",
+    "throwIfRefused",
+    "unavailable",
+    "workBudget"
+  ]
+}

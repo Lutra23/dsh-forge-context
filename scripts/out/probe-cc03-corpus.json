@@ -1,0 +1,1216 @@
+{
+  "generatedAt": "2026-10-08T14:06:55.648Z",
+  "root": "C:/Users/szou5/.dsh/sessions",
+  "sessionsFound": 127,
+  "decoded": 87,
+  "undecoded": [
+    {
+      "sessionId": "session-0c79e1d2-9a8c-443d-ba81-67454b0e2488",
+      "logFile": "session.jsonl.zstd",
+      "bytes": 31057,
+      "error": "expected format v4 physical header"
+    },
+    {
+      "sessionId": "session-1d7f7099-fb4f-4af2-b932-5f0538bed0ac",
+      "logFile": "session.jsonl.zstd",
+      "bytes": 16712,
+      "error": "expected format v4 physical header"
+    },
+    {
+      "sessionId": "session-2603d08c-a45a-4c8f-b845-1089b6d1672f",
+      "logFile": "session.jsonl.zstd",
+      "bytes": 38342,
+      "error": "expected format v4 physical header"
+    },
+    {
+      "sessionId": "session-2954b39b-ebdc-416e-ac86-0cfac6ed0c7d",
+      "logFile": "session.jsonl.zstd",
+      "bytes": 30876,
+      "error": "expected format v4 physical header"
+    },
+    {
+      "sessionId": "session-313c42c9-4ddf-418c-bb09-7d3291a7e3c5",
+      "logFile": "session.jsonl.zstd",
+      "bytes": 36707,
+      "error": "expected format v4 physical header"
+    },
+    {
+      "sessionId": "session-33f45e7a-0c52-4390-b6fb-38188946923e",
+      "logFile": "session.jsonl.zstd",
+      "bytes": 38663,
+      "error": "expected format v4 physical header"
+    },
+    {
+      "sessionId": "session-38bcba8b-f697-468d-8376-7f64a5499c75",
+      "logFile": "session.jsonl.zstd",
+      "bytes": 45115,
+      "error": "expected format v4 physical header"
+    },
+    {
+      "sessionId": "session-39262086-cea6-4acb-9d93-d149d807e13a",
+      "logFile": "session.v4.jsonl.zstd",
+      "bytes": 213192,
+      "error": "format v4 contains unknown event type \"forge/task-boundary\" at seq 85"
+    },
+    {
+      "sessionId": "session-39a045f8-0a5c-4c59-8b7d-0d187f870126",
+      "logFile": "session.jsonl.zstd",
+      "bytes": 80540,
+      "error": "expected format v4 physical header"
+    },
+    {
+      "sessionId": "session-3cddcd76-6b08-45b5-a7cf-cf8c4de1aa10",
+      "logFile": "session.jsonl.zstd",
+      "bytes": 41600,
+      "error": "expected format v4 physical header"
+    },
+    {
+      "sessionId": "session-4956c34a-b8ac-424b-b472-69f47977a4eb",
+      "logFile": "session.jsonl.zstd",
+      "bytes": 97530,
+      "error": "expected format v4 physical header"
+    },
+    {
+      "sessionId": "session-5118b553-fa0b-40d7-bc14-ee1c4943fcdd",
+      "logFile": "session.jsonl.zstd",
+      "bytes": 59717,
+      "error": "expected format v4 physical header"
+    },
+    {
+      "sessionId": "session-68798e31-839d-41c4-910c-ef458ac8d464",
+      "logFile": "session.v3.jsonl.zstd",
+      "bytes": 12847,
+      "error": "expected format v4 physical header"
+    },
+    {
+      "sessionId": "session-6efb66e4-8399-4341-9dd6-811a1aaab267",
+      "logFile": "session.jsonl.zstd",
+      "bytes": 32191,
+      "error": "expected format v4 physical header"
+    },
+    {
+      "sessionId": "session-7ad72a45-fd86-4203-9955-2918d7d9c710",
+      "logFile": "session.jsonl.zstd",
+      "bytes": 35708,
+      "error": "expected format v4 physical header"
+    },
+    {
+      "sessionId": "session-8b483317-680c-4e3c-9391-7d6a32c5603f",
+      "logFile": "session.jsonl.zstd",
+      "bytes": 45269,
+      "error": "expected format v4 physical header"
+    },
+    {
+      "sessionId": "session-96ac3893-b8f0-44ac-9290-28e8bdb44e35",
+      "logFile": "session.jsonl.zstd",
+      "bytes": 50758,
+      "error": "expected format v4 physical header"
+    },
+    {
+      "sessionId": "session-9f4f3e49-b986-40ca-8b82-8e3f187d3d90",
+      "logFile": "session.jsonl.zstd",
+      "bytes": 323,
+      "error": "expected format v4 physical header"
+    },
+    {
+      "sessionId": "session-9fde20cb-2bb6-47b1-8b57-96bd9366005b",
+      "logFile": "session.jsonl.zstd",
+      "bytes": 37768,
+      "error": "expected format v4 physical header"
+    },
+    {
+      "sessionId": "session-b2209885-88cd-4d90-b869-9adee0d79dfb",
+      "logFile": "session.jsonl.zstd",
+      "bytes": 34594,
+      "error": "expected format v4 physical header"
+    },
+    {
+      "sessionId": "session-badceb10-1ffb-44c2-8fa2-80a224bd3421",
+      "logFile": "session.jsonl.zstd",
+      "bytes": 43224,
+      "error": "expected format v4 physical header"
+    },
+    {
+      "sessionId": "session-bc71089d-c150-484e-ac9c-3d0ea9987099",
+      "logFile": "session.jsonl.zstd",
+      "bytes": 48215,
+      "error": "expected format v4 physical header"
+    },
+    {
+      "sessionId": "session-c31aec03-f503-4a17-a101-879bc21eabfb",
+      "logFile": "session.jsonl.zstd",
+      "bytes": 49738,
+      "error": "expected format v4 physical header"
+    },
+    {
+      "sessionId": "session-c59e0590-52ce-4bc1-b895-e74ff9bde772",
+      "logFile": "session.jsonl.zstd",
+      "bytes": 38423,
+      "error": "expected format v4 physical header"
+    },
+    {
+      "sessionId": "session-d08559f8-66ff-4990-94f4-bf3c0103e077",
+      "logFile": "session.jsonl.zstd",
+      "bytes": 35912,
+      "error": "expected format v4 physical header"
+    },
+    {
+      "sessionId": "session-db38ed27-ce6b-4325-8382-0a5ed8516aef",
+      "logFile": "session.jsonl.zstd",
+      "bytes": 28514,
+      "error": "expected format v4 physical header"
+    },
+    {
+      "sessionId": "session-dd252354-ae74-41e7-a7b9-563d1a8b31ff",
+      "logFile": "session.jsonl.zstd",
+      "bytes": 56904,
+      "error": "expected format v4 physical header"
+    },
+    {
+      "sessionId": "session-e382a1cc-96cd-43e6-a241-d3c5b5c4a01f",
+      "logFile": "session.v3.jsonl.zstd",
+      "bytes": 751054,
+      "error": "expected format v4 physical header"
+    },
+    {
+      "sessionId": "session-e96df22f-7bca-4dad-8557-57c8acb8b309",
+      "logFile": "session.jsonl.zstd",
+      "bytes": 40682,
+      "error": "expected format v4 physical header"
+    },
+    {
+      "sessionId": "session-eb2200a3-a7e9-4a8d-aa61-d4555d55e8bc",
+      "logFile": "session.jsonl.zstd",
+      "bytes": 89711,
+      "error": "expected format v4 physical header"
+    },
+    {
+      "sessionId": "session-f371f163-41ef-4df5-a118-8f6d7f3cbc17",
+      "logFile": "session.jsonl.zstd",
+      "bytes": 32913,
+      "error": "expected format v4 physical header"
+    },
+    {
+      "sessionId": "session-fc4f5ab9-0f70-447e-814b-c38ea4109d92",
+      "logFile": "session.jsonl.zstd",
+      "bytes": 15547,
+      "error": "expected format v4 physical header"
+    },
+    {
+      "sessionId": "session-0b453197-ac64-47c0-aaa2-eedd6ca265ca",
+      "logFile": "session.jsonl.zstd",
+      "bytes": 18245,
+      "error": "expected format v4 physical header"
+    },
+    {
+      "sessionId": "session-15987ad6-71de-4130-a6a6-5abcf8e5e9b7",
+      "logFile": "session.jsonl.zstd",
+      "bytes": 87722,
+      "error": "expected format v4 physical header"
+    },
+    {
+      "sessionId": "session-3a1fdbd7-34ef-4a98-8961-630184a3039a",
+      "logFile": "session.jsonl.zstd",
+      "bytes": 61848,
+      "error": "expected format v4 physical header"
+    },
+    {
+      "sessionId": "session-5ca9a1af-2024-49ed-af62-eff1acff4d0c",
+      "logFile": "session.jsonl.zstd",
+      "bytes": 445491,
+      "error": "expected format v4 physical header"
+    },
+    {
+      "sessionId": "session-623ea6bc-6a9b-42cc-9b2d-9e8131aff930",
+      "logFile": "session.jsonl.zstd",
+      "bytes": 31653,
+      "error": "expected format v4 physical header"
+    },
+    {
+      "sessionId": "session-7d0f373e-fb42-4888-afed-faaa7e0a51f3",
+      "logFile": "session.jsonl.zstd",
+      "bytes": 117128,
+      "error": "expected format v4 physical header"
+    },
+    {
+      "sessionId": "session-cae047a0-9788-43cd-b506-1886a1327146",
+      "logFile": "session.jsonl.zstd",
+      "bytes": 193307,
+      "error": "expected format v4 physical header"
+    },
+    {
+      "sessionId": "session-f880f716-01b9-497c-977a-4cad2a5ba034",
+      "logFile": "session.jsonl.zstd",
+      "bytes": 106688,
+      "error": "expected format v4 physical header"
+    }
+  ],
+  "logGenerations": {
+    "session.v4.jsonl.zstd": 88,
+    "session.jsonl.zstd": 37,
+    "session.v3.jsonl.zstd": 2
+  },
+  "multiGenerationDirs": [
+    {
+      "sessionId": "session-22836008-8353-4418-9506-9d3409b41b1f",
+      "variants": [
+        "session.v4.jsonl.zstd",
+        "session.jsonl.zstd"
+      ],
+      "chosen": "session.v4.jsonl.zstd"
+    },
+    {
+      "sessionId": "session-4b7c5e18-9989-4196-977e-b259ec830e89",
+      "variants": [
+        "session.v4.jsonl.zstd",
+        "session.v3.jsonl.zstd",
+        "session.jsonl.zstd"
+      ],
+      "chosen": "session.v4.jsonl.zstd"
+    },
+    {
+      "sessionId": "session-68798e31-839d-41c4-910c-ef458ac8d464",
+      "variants": [
+        "session.v3.jsonl.zstd",
+        "session.jsonl.zstd"
+      ],
+      "chosen": "session.v3.jsonl.zstd"
+    },
+    {
+      "sessionId": "session-99865973-c6a0-4edf-8bdd-a37f1e28b4d2",
+      "variants": [
+        "session.v4.jsonl.zstd",
+        "session.v3.jsonl.zstd"
+      ],
+      "chosen": "session.v4.jsonl.zstd"
+    },
+    {
+      "sessionId": "session-344a9a01-a792-4ebb-9957-06159b578813",
+      "variants": [
+        "session.v4.jsonl.zstd",
+        "session.jsonl.zstd"
+      ],
+      "chosen": "session.v4.jsonl.zstd"
+    },
+    {
+      "sessionId": "session-9c9febfb-7470-47e9-a8e2-ea9843e0261e",
+      "variants": [
+        "session.v4.jsonl.zstd",
+        "session.jsonl.zstd"
+      ],
+      "chosen": "session.v4.jsonl.zstd"
+    }
+  ],
+  "tornTails": 0,
+  "totals": {
+    "events": 46374,
+    "bytes": 68727628
+  },
+  "eventTypes": {
+    "permission/preset": 102,
+    "sandbox/mode": 102,
+    "approval/policy": 100,
+    "session/title": 153,
+    "agent/inbox/spliced": 1662,
+    "turn/start": 699,
+    "step/start": 7013,
+    "system/message": 215,
+    "user/message": 1887,
+    "request/header": 444,
+    "request/context": 188,
+    "assistant/message": 6871,
+    "tool/call": 8433,
+    "tool/result": 8447,
+    "step/end": 7011,
+    "turn/end": 697,
+    "command/run": 55,
+    "goal/change": 51,
+    "command/done": 52,
+    "session/end-seed": 125,
+    "session/title-llm-request": 65,
+    "todo/write": 310,
+    "model/selection": 137,
+    "assistant/attempt": 337,
+    "compaction/start": 53,
+    "compaction/summary": 47,
+    "compaction/end": 50,
+    "llm/retry": 213,
+    "llm/retry-started": 210,
+    "web/deepseek-search-llm-request": 36,
+    "agent-preset/selected": 23,
+    "developer/message": 30,
+    "session-log-deepseek/delivery-accepted": 442,
+    "subagent/descriptor": 13,
+    "subagent/catalog": 15,
+    "workspace/changes": 46,
+    "approval/asked": 3,
+    "approval/decided": 3,
+    "deliverables/presented": 5,
+    "forge/task-boundary": 14,
+    "compaction/prune": 15
+  },
+  "blockTypes": {
+    "text": {
+      "count": 12741,
+      "roles": {
+        "system": 212,
+        "tool": 8447,
+        "assistant": 4082
+      },
+      "sampleSeqs": [
+        {
+          "sessionId": "session-38a54dd3-b6ac-42ac-9384-8cf88861d795",
+          "seq": 8
+        },
+        {
+          "sessionId": "session-38a54dd3-b6ac-42ac-9384-8cf88861d795",
+          "seq": 17
+        },
+        {
+          "sessionId": "session-38a54dd3-b6ac-42ac-9384-8cf88861d795",
+          "seq": 19
+        }
+      ],
+      "keySignatures": [
+        {
+          "keys": [
+            "text",
+            "type"
+          ],
+          "count": 12741
+        }
+      ]
+    },
+    "reasoning": {
+      "count": 5479,
+      "roles": {
+        "assistant": 5479
+      },
+      "sampleSeqs": [
+        {
+          "sessionId": "session-38a54dd3-b6ac-42ac-9384-8cf88861d795",
+          "seq": 15
+        },
+        {
+          "sessionId": "session-38a54dd3-b6ac-42ac-9384-8cf88861d795",
+          "seq": 23
+        },
+        {
+          "sessionId": "session-92d340eb-0fbe-4af4-bd0c-106fb5f885d4",
+          "seq": 17
+        }
+      ],
+      "keySignatures": [
+        {
+          "keys": [
+            "text",
+            "type"
+          ],
+          "count": 5479
+        }
+      ]
+    },
+    "tool-call": {
+      "count": 8434,
+      "roles": {
+        "assistant": 8434
+      },
+      "sampleSeqs": [
+        {
+          "sessionId": "session-38a54dd3-b6ac-42ac-9384-8cf88861d795",
+          "seq": 15
+        },
+        {
+          "sessionId": "session-38a54dd3-b6ac-42ac-9384-8cf88861d795",
+          "seq": 15
+        },
+        {
+          "sessionId": "session-92d340eb-0fbe-4af4-bd0c-106fb5f885d4",
+          "seq": 17
+        }
+      ],
+      "keySignatures": [
+        {
+          "keys": [
+            "arguments",
+            "id",
+            "name",
+            "type"
+          ],
+          "count": 8434
+        }
+      ]
+    },
+    "tool-addition": {
+      "count": 63,
+      "roles": {
+        "developer": 63
+      },
+      "sampleSeqs": [
+        {
+          "sessionId": "session-79caddf5-718c-4c12-8d1a-fe9a0a8d07dc",
+          "seq": 425
+        },
+        {
+          "sessionId": "session-79caddf5-718c-4c12-8d1a-fe9a0a8d07dc",
+          "seq": 425
+        },
+        {
+          "sessionId": "session-79caddf5-718c-4c12-8d1a-fe9a0a8d07dc",
+          "seq": 425
+        }
+      ],
+      "keySignatures": [
+        {
+          "keys": [
+            "toolName",
+            "type"
+          ],
+          "count": 63
+        }
+      ]
+    },
+    "tool-removal": {
+      "count": 53,
+      "roles": {
+        "developer": 53
+      },
+      "sampleSeqs": [
+        {
+          "sessionId": "session-79caddf5-718c-4c12-8d1a-fe9a0a8d07dc",
+          "seq": 521
+        },
+        {
+          "sessionId": "session-79caddf5-718c-4c12-8d1a-fe9a0a8d07dc",
+          "seq": 521
+        },
+        {
+          "sessionId": "session-79caddf5-718c-4c12-8d1a-fe9a0a8d07dc",
+          "seq": 521
+        }
+      ],
+      "keySignatures": [
+        {
+          "keys": [
+            "toolName",
+            "type"
+          ],
+          "count": 53
+        }
+      ]
+    },
+    "image": {
+      "count": 38,
+      "roles": {
+        "tool": 38
+      },
+      "sampleSeqs": [
+        {
+          "sessionId": "session-9be2ba19-f512-4a8b-b59e-539e3b98eb80",
+          "seq": 53
+        },
+        {
+          "sessionId": "session-01a2e6c6-091d-42c4-833e-b2691dab71c1",
+          "seq": 521
+        },
+        {
+          "sessionId": "session-01a2e6c6-091d-42c4-833e-b2691dab71c1",
+          "seq": 544
+        }
+      ],
+      "keySignatures": [
+        {
+          "keys": [
+            "attachment",
+            "type"
+          ],
+          "count": 38
+        }
+      ]
+    }
+  },
+  "compactionEvents": [
+    {
+      "sessionId": "session-22836008-8353-4418-9506-9d3409b41b1f",
+      "seq": 545,
+      "type": "compaction/start",
+      "surfaceOp": null,
+      "dataKeys": [
+        "compactionId",
+        "sourceCommandId",
+        "turn"
+      ],
+      "data": {
+        "compactionId": "4acf2a13-5230-4756-b86c-9d65eb772783",
+        "sourceCommandId": "cmd-06367dfa-1",
+        "turn": "null"
+      }
+    },
+    {
+      "sessionId": "session-22836008-8353-4418-9506-9d3409b41b1f",
+      "seq": 546,
+      "type": "compaction/summary",
+      "surfaceOp": null,
+      "dataKeys": [
+        "compactionId",
+        "llmStreamCall",
+        "maxTokens",
+        "model",
+        "provider",
+        "rawOutput",
+        "shadowedRange",
+        "shadowedSeqs",
+        "shadowedTokenCount",
+        "sourceCommandId",
+        "summary",
+        "usage"
+      ],
+      "data": {
+        "compactionId": "4acf2a13-5230-4756-b86c-9d65eb772783",
+        "sourceCommandId": "cmd-06367dfa-1",
+        "summary": "[{\"type\":\"text\",\"text\":\"## Primary Request and Intent\\n- Session arc: user asked Nova to self-assess the toolchain (\\\"你觉得你的这一套工具如何\\\"), then to actually test the tools (\\\"你可以测试测试这些工具\\\"), then to fix the bug found (\\\"你修一下看看吧\\\"), then chatted …",
+        "rawOutput": "[{\"type\":\"reasoning\",\"text\":\"The user is asking to compress the conversation into a structured checkpoint. Let me carefully review the conversation and extract the important information.\\n\\nConversation flow:\\n1. The user asked Nova (the as…",
+        "llmStreamCall": "true",
+        "shadowedRange": "{\"start\":16,\"end\":531}",
+        "shadowedSeqs": "[16,17,18,19,25,32,33,36,38,40,42,45,47,50,52,55,57,59,61,63,66,68,71,73,76,78,81,83,86,88,91,93,96,98,101,103,106,108,111,112,114,117,119,122,124,127,129,131,134,136,139,141,144,147,150,157,158,161,163,165,168,170,172,175,177,179,182,184,1…",
+        "shadowedTokenCount": "174597",
+        "provider": "newapi",
+        "model": "qoder/Qwen3.8-Flash",
+        "maxTokens": "65536",
+        "usage": "{\"inputTokens\":197629,\"outputTokens\":9253,\"totalTokens\":206882}"
+      }
+    },
+    {
+      "sessionId": "session-22836008-8353-4418-9506-9d3409b41b1f",
+      "seq": 548,
+      "type": "compaction/end",
+      "surfaceOp": null,
+      "dataKeys": [
+        "compactionId",
+        "sourceCommandId",
+        "turn"
+      ],
+      "data": {
+        "compactionId": "4acf2a13-5230-4756-b86c-9d65eb772783",
+        "sourceCommandId": "cmd-06367dfa-1",
+        "turn": "null"
+      }
+    },
+    {
+      "sessionId": "session-9be2ba19-f512-4a8b-b59e-539e3b98eb80",
+      "seq": 680,
+      "type": "compaction/start",
+      "surfaceOp": null,
+      "dataKeys": [
+        "compactionId",
+        "sourceCommandId",
+        "turn"
+      ],
+      "data": {
+        "compactionId": "abae37c9-f3cd-487f-a05c-7649934be73b",
+        "sourceCommandId": "cmd-7b49a87b-1",
+        "turn": "null"
+      }
+    },
+    {
+      "sessionId": "session-9be2ba19-f512-4a8b-b59e-539e3b98eb80",
+      "seq": 682,
+      "type": "compaction/end",
+      "surfaceOp": null,
+      "dataKeys": [
+        "compactionId",
+        "error",
+        "sourceCommandId",
+        "turn"
+      ],
+      "data": {
+        "compactionId": "abae37c9-f3cd-487f-a05c-7649934be73b",
+        "sourceCommandId": "cmd-7b49a87b-1",
+        "turn": "null",
+        "error": "Stream ended without finish_reason"
+      }
+    },
+    {
+      "sessionId": "session-9be2ba19-f512-4a8b-b59e-539e3b98eb80",
+      "seq": 685,
+      "type": "compaction/start",
+      "surfaceOp": null,
+      "dataKeys": [
+        "compactionId",
+        "sourceCommandId",
+        "turn"
+      ],
+      "data": {
+        "compactionId": "fefb573e-8e04-4663-987d-eabe7324a6dc",
+        "sourceCommandId": "cmd-7b49a87b-2",
+        "turn": "null"
+      }
+    },
+    {
+      "sessionId": "session-9be2ba19-f512-4a8b-b59e-539e3b98eb80",
+      "seq": 686,
+      "type": "compaction/summary",
+      "surfaceOp": null,
+      "dataKeys": [
+        "compactionId",
+        "llmStreamCall",
+        "maxTokens",
+        "model",
+        "provider",
+        "rawOutput",
+        "shadowedRange",
+        "shadowedSeqs",
+        "shadowedTokenCount",
+        "sourceCommandId",
+        "summary",
+        "usage"
+      ],
+      "data": {
+        "compactionId": "fefb573e-8e04-4663-987d-eabe7324a6dc",
+        "sourceCommandId": "cmd-7b49a87b-2",
+        "summary": "[{\"type\":\"text\",\"text\":\"<compact>\\n\\n## Primary Request and Intent\\n- User (Chinese-speaking, persona: 溟月/深深 whale-girl terminal companion) initially asked for an environment self-check (\\\"自检一下\\\") — completed earlier, findings archived.\\n- …",
+        "rawOutput": "[{\"type\":\"reasoning\",\"text\":\"The user wants me to compress the conversation into a structured checkpoint. Let me carefully review the entire conversation and extract the essential context.\\n\\nMain flow of the conversation:\\n1. User said \\\"你…",
+        "llmStreamCall": "true",
+        "shadowedRange": "{\"start\":9,\"end\":667}",
+        "shadowedSeqs": "[9,10,11,12,18,27,28,31,33,35,37,39,42,44,46,48,51,53,55,58,60,62,65,67,70,72,75,77,80,87,88,90,92,94,104,105,107,109,112,114,116,119,121,123,126,128,130,133,135,137,140,142,145,147,149,152,154,156,159,161,163,166,168,170,173,175,177,180,18…",
+        "shadowedTokenCount": "192338",
+        "provider": "newapi",
+        "model": "qoder/Qwen3.8-Flash",
+        "maxTokens": "65536",
+        "usage": "{\"inputTokens\":229893,\"outputTokens\":7751,\"totalTokens\":237644}"
+      }
+    },
+    {
+      "sessionId": "session-9be2ba19-f512-4a8b-b59e-539e3b98eb80",
+      "seq": 688,
+      "type": "compaction/end",
+      "surfaceOp": null,
+      "dataKeys": [
+        "compactionId",
+        "sourceCommandId",
+        "turn"
+      ],
+      "data": {
+        "compactionId": "fefb573e-8e04-4663-987d-eabe7324a6dc",
+        "sourceCommandId": "cmd-7b49a87b-2",
+        "turn": "null"
+      }
+    },
+    {
+      "sessionId": "session-16e4fb65-52d3-4507-93ad-c23621baeacb",
+      "seq": 504,
+      "type": "compaction/start",
+      "surfaceOp": null,
+      "dataKeys": [
+        "compactionId",
+        "sourceCommandId",
+        "turn"
+      ],
+      "data": {
+        "compactionId": "3335c8b1-2a14-4862-b29b-1d6f29b3ef49",
+        "sourceCommandId": "cmd-8b48a32c-1",
+        "turn": "null"
+      }
+    },
+    {
+      "sessionId": "session-16e4fb65-52d3-4507-93ad-c23621baeacb",
+      "seq": 512,
+      "type": "compaction/start",
+      "surfaceOp": null,
+      "dataKeys": [
+        "compactionId",
+        "sourceCommandId",
+        "turn"
+      ],
+      "data": {
+        "compactionId": "6e258c89-f40e-44be-9550-6d2d781eefd0",
+        "sourceCommandId": "cmd-11b2d41b-1",
+        "turn": "null"
+      }
+    },
+    {
+      "sessionId": "session-16e4fb65-52d3-4507-93ad-c23621baeacb",
+      "seq": 513,
+      "type": "compaction/summary",
+      "surfaceOp": null,
+      "dataKeys": [
+        "compactionId",
+        "llmStreamCall",
+        "maxTokens",
+        "model",
+        "provider",
+        "rawOutput",
+        "shadowedRange",
+        "shadowedSeqs",
+        "shadowedTokenCount",
+        "sourceCommandId",
+        "summary",
+        "usage"
+      ],
+      "data": {
+        "compactionId": "6e258c89-f40e-44be-9550-6d2d781eefd0",
+        "sourceCommandId": "cmd-11b2d41b-1",
+        "summary": "[{\"type\":\"text\",\"text\":\"## Primary Request and Intent\\n- User dropped a bare folder path: `C:\\\\Users\\\\szou5\\\\Desktop\\\\蓝色大肥鱼表情包/` (157 GIFs).\\n- First clarification (verbatim): \\\"不是让你直接加进去，让你再写一套表情包切换，我想这两套换着使用\\\" — do NOT import into the lib…",
+        "rawOutput": "[{\"type\":\"text\",\"text\":\"## Primary Request and Intent\\n- User dropped a bare folder path: `C:\\\\Users\\\\szou5\\\\Desktop\\\\蓝色大肥鱼表情包/` (157 GIFs).\\n- First clarification (verbatim): \\\"不是让你直接加进去，让你再写一套表情包切换，我想这两套换着使用\\\" — do NOT import into the lib…",
+        "llmStreamCall": "true",
+        "shadowedRange": "{\"start\":9,\"end\":492}",
+        "shadowedSeqs": "[9,10,11,12,18,20,22,25,26,28,30,33,35,37,40,42,44,47,49,51,54,56,58,61,63,65,68,70,72,75,77,79,82,84,86,89,91,93,96,99,100,103,106,107,110,112,122,123,130,131,132,134,136,139,140,142,144,147,149,151,154,156,158,161,163,166,169,171,174,177,…",
+        "shadowedTokenCount": "195737",
+        "provider": "newapi",
+        "model": "lobster/deepseek-flash",
+        "maxTokens": "65536",
+        "usage": "{\"inputTokens\":245,\"outputTokens\":2588,\"totalTokens\":310417,\"cacheReadTokens\":307584}"
+      }
+    },
+    {
+      "sessionId": "session-16e4fb65-52d3-4507-93ad-c23621baeacb",
+      "seq": 515,
+      "type": "compaction/end",
+      "surfaceOp": null,
+      "dataKeys": [
+        "compactionId",
+        "sourceCommandId",
+        "turn"
+      ],
+      "data": {
+        "compactionId": "6e258c89-f40e-44be-9550-6d2d781eefd0",
+        "sourceCommandId": "cmd-11b2d41b-1",
+        "turn": "null"
+      }
+    }
+  ],
+  "textSizes": {
+    "sampled": 18220,
+    "maxChars": 53757,
+    "over4000": 2925,
+    "over100k": 0,
+    "top": [
+      {
+        "sessionId": "session-a2affd21-1c6a-4f65-bca2-4a252cc93d54",
+        "seq": 8,
+        "type": "text",
+        "chars": 53757
+      },
+      {
+        "sessionId": "session-344a9a01-a792-4ebb-9957-06159b578813",
+        "seq": 2120,
+        "type": "text",
+        "chars": 50000
+      },
+      {
+        "sessionId": "session-9955fbd8-e767-48e3-9224-5cad15d18fc2",
+        "seq": 55,
+        "type": "text",
+        "chars": 49933
+      },
+      {
+        "sessionId": "session-625a0973-1f8a-462a-b4dd-371367684962",
+        "seq": 38,
+        "type": "text",
+        "chars": 49933
+      },
+      {
+        "sessionId": "session-22836008-8353-4418-9506-9d3409b41b1f",
+        "seq": 437,
+        "type": "text",
+        "chars": 49932
+      },
+      {
+        "sessionId": "session-22836008-8353-4418-9506-9d3409b41b1f",
+        "seq": 669,
+        "type": "text",
+        "chars": 49932
+      },
+      {
+        "sessionId": "session-22836008-8353-4418-9506-9d3409b41b1f",
+        "seq": 674,
+        "type": "text",
+        "chars": 49932
+      },
+      {
+        "sessionId": "session-79caddf5-718c-4c12-8d1a-fe9a0a8d07dc",
+        "seq": 180,
+        "type": "text",
+        "chars": 49932
+      },
+      {
+        "sessionId": "session-79caddf5-718c-4c12-8d1a-fe9a0a8d07dc",
+        "seq": 233,
+        "type": "text",
+        "chars": 49932
+      },
+      {
+        "sessionId": "session-79caddf5-718c-4c12-8d1a-fe9a0a8d07dc",
+        "seq": 400,
+        "type": "text",
+        "chars": 49932
+      },
+      {
+        "sessionId": "f5be9a8e-7f5f-4828-915e-b10b00ae2461",
+        "seq": 27,
+        "type": "text",
+        "chars": 49932
+      },
+      {
+        "sessionId": "session-170feeae-1517-4379-b420-5b1a180b4301",
+        "seq": 261,
+        "type": "text",
+        "chars": 49932
+      },
+      {
+        "sessionId": "session-170feeae-1517-4379-b420-5b1a180b4301",
+        "seq": 969,
+        "type": "text",
+        "chars": 49932
+      },
+      {
+        "sessionId": "session-170feeae-1517-4379-b420-5b1a180b4301",
+        "seq": 1090,
+        "type": "text",
+        "chars": 49932
+      },
+      {
+        "sessionId": "session-51d003e2-4de6-4498-b417-23dd7b0bedf1",
+        "seq": 329,
+        "type": "text",
+        "chars": 49932
+      }
+    ]
+  },
+  "sessionsWithCompaction": [
+    {
+      "sessionId": "session-22836008-8353-4418-9506-9d3409b41b1f",
+      "seqs": [
+        545,
+        546,
+        548
+      ]
+    },
+    {
+      "sessionId": "session-9be2ba19-f512-4a8b-b59e-539e3b98eb80",
+      "seqs": [
+        680,
+        682,
+        685,
+        686,
+        688
+      ]
+    },
+    {
+      "sessionId": "session-16e4fb65-52d3-4507-93ad-c23621baeacb",
+      "seqs": [
+        504,
+        512,
+        513,
+        515
+      ]
+    },
+    {
+      "sessionId": "session-170feeae-1517-4379-b420-5b1a180b4301",
+      "seqs": [
+        553,
+        554,
+        556,
+        1324,
+        1325,
+        1327,
+        2195,
+        2196,
+        2198
+      ]
+    },
+    {
+      "sessionId": "session-51d003e2-4de6-4498-b417-23dd7b0bedf1",
+      "seqs": [
+        2242,
+        2244,
+        2246
+      ]
+    },
+    {
+      "sessionId": "session-5945f8c7-3dc3-4702-8567-5300c58def6d",
+      "seqs": [
+        417,
+        420,
+        422
+      ]
+    },
+    {
+      "sessionId": "session-6c2d96df-87da-44ed-bea6-a2966b3e696d",
+      "seqs": [
+        582,
+        583,
+        585,
+        1359,
+        1361,
+        1363,
+        1932,
+        1933,
+        1935,
+        1963,
+        1964,
+        1966,
+        2346,
+        2347,
+        2349,
+        2632,
+        2633,
+        2635,
+        2659,
+        2660,
+        2662,
+        2939,
+        2940,
+        2942,
+        3324,
+        3325,
+        3327,
+        3405,
+        3406,
+        3408,
+        3425,
+        3426,
+        3428,
+        3450,
+        3451,
+        3453,
+        3465,
+        3466,
+        3468,
+        3510,
+        3511,
+        3513,
+        3537,
+        3538,
+        3540,
+        4403,
+        4404,
+        4406
+      ]
+    },
+    {
+      "sessionId": "session-80b18c15-0d92-417d-b620-f3ff3e7a9f41",
+      "seqs": [
+        465,
+        466,
+        468,
+        1548,
+        1550,
+        1552
+      ]
+    },
+    {
+      "sessionId": "session-81697cfa-ae94-405b-9cda-4f2452c3edf5",
+      "seqs": [
+        217,
+        219,
+        221,
+        677,
+        678,
+        680
+      ]
+    },
+    {
+      "sessionId": "session-8391b91d-7d95-4e06-86a8-96c17720848b",
+      "seqs": [
+        417,
+        420,
+        422,
+        1484,
+        1486,
+        1488
+      ]
+    },
+    {
+      "sessionId": "session-9955fbd8-e767-48e3-9224-5cad15d18fc2",
+      "seqs": [
+        914,
+        915,
+        917
+      ]
+    },
+    {
+      "sessionId": "session-9c8f1ba0-1daa-4d64-9f45-a5cbd08ae8e8",
+      "seqs": [
+        553,
+        554,
+        556,
+        1324,
+        1325,
+        1327
+      ]
+    },
+    {
+      "sessionId": "session-a8900baa-ba35-4e59-ac9c-a33cfacefd33",
+      "seqs": [
+        1063,
+        1064,
+        1066
+      ]
+    },
+    {
+      "sessionId": "session-b028db2c-ba04-46a7-93d4-ab029659e415",
+      "seqs": [
+        504,
+        512,
+        513,
+        515
+      ]
+    },
+    {
+      "sessionId": "session-b6870472-6433-4ad3-9d62-d61686ad854f",
+      "seqs": [
+        579,
+        580,
+        582,
+        583,
+        584,
+        586,
+        598,
+        599,
+        601,
+        602,
+        603,
+        605,
+        606,
+        607,
+        609
+      ]
+    },
+    {
+      "sessionId": "session-d17f130b-cb83-4dc5-9ebd-212e8de49810",
+      "seqs": [
+        504,
+        512,
+        513,
+        515
+      ]
+    },
+    {
+      "sessionId": "session-d717947c-5082-49a0-b218-b30b5cc4141a",
+      "seqs": [
+        465,
+        466,
+        468
+      ]
+    },
+    {
+      "sessionId": "session-fa41f188-6851-45e0-8edf-92a1968967e6",
+      "seqs": [
+        715,
+        717,
+        719
+      ]
+    },
+    {
+      "sessionId": "session-fcdc8db2-bdbd-42ab-bdfd-d558ac3e5a4f",
+      "seqs": [
+        1126,
+        1127,
+        1129
+      ]
+    },
+    {
+      "sessionId": "session-344a9a01-a792-4ebb-9957-06159b578813",
+      "seqs": [
+        463,
+        465,
+        467,
+        469,
+        471,
+        473,
+        475,
+        477,
+        479,
+        481,
+        483,
+        726,
+        727,
+        730,
+        731,
+        1012,
+        1014,
+        1016,
+        1018,
+        1403,
+        1404,
+        1406,
+        1683,
+        1684,
+        1686,
+        1911,
+        1912,
+        1914
+      ]
+    }
+  ],
+  "readableByType": {
+    "system/message": 212,
+    "assistant/message": 5864,
+    "tool/result": 8447
+  },
+  "knownEventTypes": [
+    "agent-preset/selected",
+    "agent/inbox/spliced",
+    "approval/asked",
+    "approval/decided",
+    "approval/policy",
+    "assistant/attempt",
+    "assistant/message",
+    "command/done",
+    "command/run",
+    "compaction/end",
+    "compaction/prune",
+    "compaction/start",
+    "compaction/summary",
+    "deliverables/presented",
+    "developer/message",
+    "feedback/message-delete",
+    "feedback/message-put",
+    "feedback/record",
+    "goal/change",
+    "hook/invoked",
+    "hook/result",
+    "image/offload",
+    "llm/retry",
+    "llm/retry-started",
+    "model/selection",
+    "permission/preset",
+    "plan/mode",
+    "request/context",
+    "request/header",
+    "sandbox/mode",
+    "schedule/change",
+    "session-log-deepseek/delivery-accepted",
+    "session/end-seed",
+    "session/title",
+    "session/title-llm-request",
+    "step/end",
+    "step/start",
+    "subagent/catalog",
+    "subagent/descriptor",
+    "subagent/model-selection-policy",
+    "system/message",
+    "team/member",
+    "team/message/delivered",
+    "team/message/queued",
+    "team/task",
+    "todo/write",
+    "tool-workflow/agent-end",
+    "tool-workflow/agent-start",
+    "tool-workflow/run-end",
+    "tool-workflow/run-start",
+    "tool/call",
+    "tool/ptc-dispatch",
+    "tool/ptc-dispatch-start",
+    "tool/result",
+    "turn/end",
+    "turn/start",
+    "user/message",
+    "web/deepseek-search-llm-request",
+    "workspace/changes"
+  ],
+  "unknownEventTypes": [
+    "forge/task-boundary"
+  ]
+}
