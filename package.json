@@ -1,49 +1,58 @@
 {
   "name": "@dsh-external/dsh-forge-context",
-  "version": "0.0.9",
-  "private": true,
-  "description": "Agent-authored context compaction for the DSH forge preset: the agent writes the summary, this plugin checks version/scope/protection, then commits through the official compaction path.",
-  "type": "module",
-  "main": "dist/index.js",
-  "types": "dist/index.d.ts",
-  "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
-    }
-  },
-  "files": [
-    "dist",
-    "LICENSE",
-    "NOTICE",
-    "check.cjs",
-    "verify-dist.cjs",
-    "SHARE-0.0.9.md"
-  ],
-  "sideEffects": false,
+  "version": "2.0.0",
+  "description": "Agent-authored context compaction (T1/T2) for DSH forge presets: stage notes, cross-stage ledger, live fold and compaction panel service.",
+  "author": "Lutra23",
   "license": "MIT",
+  "type": "module",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "compaction",
+    "context"
+  ],
   "engines": {
     "node": ">=20"
   },
-  "scripts": {
-    "typecheck": "tsc --noEmit",
-    "build": "tsup && tsc --noEmit false --emitDeclarationOnly",
-    "probe:host": "node scripts/run-probe.mjs",
-    "test": "node scripts/test.cjs"
+  "exports": {
+    ".": "./plugin.mjs",
+    "./engine": "./dist/engine.mjs",
+    "./package.json": "./package.json"
   },
-  "peerDependencies": {
-    "@deepseek-ai/cordis": "^4.0.1",
-    "@deepseek-ai/dsh-compaction": ">=0.2.0-rc.2 <0.3.0-0",
-    "@deepseek-ai/dsh-compaction-basic": ">=0.2.0-rc.2 <0.3.0-0",
-    "@deepseek-ai/dsh-llm": ">=0.2.0-rc.2 <0.3.0-0",
-    "@deepseek-ai/dsh-session": ">=0.2.0-rc.2 <0.3.0-0",
-    "@deepseek-ai/dsh-session-format-v3-to-v4": ">=0.2.0-rc.2 <0.3.0-0",
-    "@deepseek-ai/dsh-token-meter": ">=0.2.0-rc.2 <0.3.0-0",
-    "@deepseek-ai/dsh-tools": ">=0.2.0-rc.2 <0.3.0-0"
+  "files": [
+    "dist/",
+    "plugin.mjs",
+    "README.md",
+    "INSTALL.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "scripts": {
+    "build": "esbuild index.ts --bundle --platform=node --format=esm --outfile=dist/index.mjs && esbuild kernel/engine.ts --bundle --platform=node --format=esm --external:@deepseek-ai/dsh-compaction-basic --outfile=dist/engine.mjs",
+    "test": "node run-tests.mjs"
   },
   "devDependencies": {
-    "@types/node": "^26.1.2",
-    "tsup": "^8.5.1",
-    "typescript": "^7.0.2"
+    "esbuild": "0.27.7"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-compaction-basic": ">=0.2.0-rc.2 <0.4.0-0",
+    "@deepseek-ai/dsh-llm": ">=0.2.0-rc.2 <0.4.0-0"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-compaction-basic": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-llm": {
+      "optional": true
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lutra23/dsh-forge-context.git"
+  },
+  "homepage": "https://github.com/Lutra23/dsh-forge-context#readme",
+  "bugs": {
+    "url": "https://github.com/Lutra23/dsh-forge-context/issues"
   }
 }

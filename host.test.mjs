@@ -1,0 +1,134 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtemp,readFile,writeFile,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {after} from 'node:test';
+const testLogs=await mkdtemp(join(tmpdir(),'v2-stage-log-'));after(()=>rm(testLogs,{recursive:true,force:true}));
+import {prepare,submit} from './dist/index.mjs';
+test('real T1 pair, stale refusal without writes, false flush never committed',async()=>{
+ const {Session}=await seam('dsh-session'), llm=await seam('dsh-llm');const s=new Session('isolated-t1');
+ const user=text=>s.append('user/message',llm.createUserMessage({source:{kind:'user'},content:[{type:'text',text}]}),{surfaceOp:'append'});
+ s.append('turn/start',{turn:1});s.append('step/start',{turn:1,step:1});user('original');
+ const spec={id:'a',name:'forge_bash',arguments:JSON.stringify({command:'npm test'})};
+ const call=s.append('assistant/message',{turn:1,step:1,message:{...llm.createAssistantMessage({content:[{type:'tool-call',...spec}]}),source:{kind:'model',provider:'test',model:'offline'}},stream:[],usage:{inputTokens:1,outputTokens:1,totalTokens:2,cacheReadTokens:0}},{surfaceOp:'append'});
+ s.append('tool/call',{turn:1,step:1,callId:spec.id,name:spec.name,arguments:spec.arguments});
+ const result=s.append('tool/result',{turn:1,step:1,message:llm.createToolResultMessage({callId:spec.id,isError:false,content:[{type:'text',text:'trace\n'.repeat(500)+'591 pass\nℹ tests 591\nℹ pass 591\nℹ fail 0\nℹ skipped 0\nℹ duration_ms 237\n[tracking: verified]\n[evidence: pure validation accepted]\n[@pze98 · #33]\n[exit code: 0]'}]})},{surfaceOp:'append'});
+ s.append('step/end',{turn:1,step:1});s.append('turn/end',{turn:1,reason:{kind:'completed'}});
+ const {attachLiveFold,resolveLiveFoldOptions}=await import('./dist/index.mjs');const listeners=new Map();const idleCopy=new Session(s.id,s.snapshotEvents(),s.header);let reservations=0;
+ attachLiveFold({on:(k,v)=>listeners.set(k,v)},resolveLiveFoldOptions({enabled:true,mode:'commit',completedTurns:true,logPath:join(testLogs,'idle.jsonl'),minBellyTokens:1},''),{sessions:{flush:async()=>true}});
+ for(const e of idleCopy.snapshotEvents())listeners.get('session/event')(idleCopy,e);
+ await listeners.get('agent/status')({status:'idle',agent:{session:idleCopy,runMaintenance:async fn=>{reservations++;return fn(new AbortController().signal);}}});
+ const trace=JSON.parse((await readFile(join(testLogs,'idle.jsonl'),'utf8')).trim());assert.equal(trace.engine,'forge-context-v2');assert.equal(trace.decision,'commit');assert.equal(trace.durability,'confirmed');assert.equal(trace.sessionId,idleCopy.id);assert.equal(trace.compactionId,idleCopy.snapshotEvents().findLast(e=>e.type==='compaction/end').data.compactionId);
+ assert.equal(reservations,1);assert.ok(!idleCopy.surface.nodes.includes(result.seq));assert.ok(idleCopy.deriveMessages().some(m=>JSON.stringify(m.content).includes('ℹ pass 591 / ℹ fail 0 / ℹ skipped 0')));
+ const opts={operationId:'paired',tier:'T1',count:c=>JSON.stringify(c).length};const p=await prepare(s,opts);
+ const active=new Session(s.id,s.snapshotEvents().filter(e=>e.type!=='turn/end'),s.header);
+ const plan=await prepare(active,opts);const at=active.seq;const flush={flush:async()=>true};
+ assert.notEqual((await submit(active,plan,flush)).status,'committed');assert.equal(active.seq,at);
+ assert.notEqual((await submit(active,plan,flush,undefined,{kind:'current-turn-tail',turn:2})).status,'committed');assert.equal(active.seq,at);
+ assert.equal((await submit(active,plan,flush,undefined,{kind:'current-turn-tail',turn:1})).status,'committed');
+ assert.deepEqual(p.request.candidate.sourceSeqs,[call.seq,result.seq]);assert.match(p.request.summaryText,/Exit=0 npm test \| ℹ tests 591 \/ ℹ pass 591 \/ ℹ fail 0 \/ ℹ skipped 0/);
+ const {getSharedPanelService}=await import('./dist/index.mjs');const handle=getSharedPanelService().handle(s);
+ const pin=handle.pin(result.seq,'keep this result',0);assert.deepEqual(pin.pinnedSeqs,[result.seq]);
+ const pinnedBefore=s.seq;assert.equal((await submit(s,p,{flush:async()=>true})).error.code,'PROTECTED_RANGE');assert.equal(s.seq,pinnedBefore);
+ await assert.rejects(prepare(s,opts),{code:'PROTECTED_RANGE'});assert.throws(()=>handle.unpin(result.seq,0),{code:'OPERATION_CONFLICT'});
+ assert.deepEqual(handle.unpin(result.seq,pin.revision).pinnedSeqs,[]);
+ user('new direction');const before=s.seq;const refused=await submit(s,p,{flush:async()=>true});assert.equal(refused.error.code,'STALE_SNAPSHOT');assert.equal(s.seq,before);
+ const fresh=await prepare(s,{...opts,seqs:[call.seq,result.seq]});const receipt=await submit(s,fresh,{flush:async()=>false});assert.equal(receipt.status,'needs-reconciliation');assert.equal(receipt.durability,'unconfirmed');
+});
+test('tool batch: tail-first early stop, replay and partial preflight',async()=>{
+ const api=await import('./dist/index.mjs'),{Session}=await seam('dsh-session'),llm=await seam('dsh-llm');let s=new Session('batch-fixture');
+ const add=(kind,text)=>s.append('user/message',llm.createUserMessage({source:{kind},content:[{type:'text',text}]}),{surfaceOp:'append'}).seq;
+ const left=add('runtime-context','archive '.repeat(1800)),pin=add('user','pin'),right=add('runtime-context','more archive '.repeat(1800));add('user','recent');
+ assert.deepEqual(api.listCandidates(s).candidates,[]);for(let i=0;i<7;i++)add('runtime-context','retained tail '+i);
+ api.getSharedPanelService().handle(s).pin(pin,'keep');const list=api.listCandidates(s).candidates;
+ assert.deepEqual(list.map(c=>c.sourceSeqs),[[right],[left]]);assert.deepEqual(api.listCandidates(s,1).candidates[0].sourceSeqs,[right]);
+ const requests=[...list].reverse().map((c,i)=>api.resolveCompactParams(s,{candidateId:c.candidateId,operationId:'batch-'+i,autoDraft:true}));
+ const deps={sessions:{flush:async()=>true},writeRegion:(session,span,a,signal)=>api.writeRegionDirectly(session,{...a,start:span.start,end:span.end,shadowedSeqs:span.sourceSeqs,shadowedTokenCount:2000,text:a.summary[0].text},signal)};
+ let calls=0;Object.assign(deps,{t2Options:{...api.readT2DraftOptions('absent'),enabled:true,provider:'test',model:'fixture'},noteRuntime:{async *stream(o){calls++;assert.equal(o.model,'fixture');yield {text:'已完成历史排查'};}}});
+ const stopped=await api.compactBatchWithSummaries(deps,s,requests,undefined,async()=>false);
+ assert.equal(calls,1);assert.ok(s.deriveMessages().some(m=>JSON.stringify(m.content).includes('已完成历史排查')));
+ assert.equal(stopped.failure,null);assert.equal(stopped.outcomes[0].receipt.operationId,'batch-1');assert.deepEqual(stopped.remainingOperationIds,['batch-0']);
+ const before=s.seq;const replay=await api.compactWithSummary(deps,s,requests[1]);assert.equal(s.seq,before);assert.equal(replay.receipt.compactionId,stopped.outcomes[0].receipt.compactionId);
+ const fork=new Session(s.id,JSON.parse(JSON.stringify(s.snapshotEvents())),s.header);
+ api.listCandidates(fork); // original signed coords remain valid after a disjoint commit, even without warm cache after restore
+ const newer={...requests[0],operationId:'shifted-auto'};
+ const shiftedSession=s;const shifted=await api.compactWithSummary(deps,shiftedSession,newer);
+ assert.equal(shifted.receipt.status,'committed');const restored=new Session(s.id,JSON.parse(JSON.stringify(s.snapshotEvents())),s.header);
+ const short=api.resolveCompactParams(restored,{candidateId:newer.candidateId,operationId:newer.operationId,autoDraft:true});assert.equal(short.snapshotId,newer.snapshotId);
+ const atRestore=restored.seq;assert.equal((await api.compactWithSummary(deps,restored,short)).receipt.compactionId,shifted.receipt.compactionId);assert.equal(restored.seq,atRestore);
+ s=fork;
+ const authored={...api.resolveCompactParams(fork,{operationId:'authored-fork',candidateId:requests[0].candidateId}),autoDraft:false,summary:{summary:'Historical runtime snapshot archived.'}};
+ const checked=await api.previewCompaction(deps,s,authored);assert.equal(checked.commitReady,true);
+ const partial=await api.compactBatchWithSummaries(deps,s,[authored,{...requests[0],operationId:'duplicate-range'}]);assert.equal(partial.failure,null);assert.equal(partial.outcomes[0].receipt.status,'committed');assert.deepEqual(partial.rejectedItems,[1]);assert.deepEqual(partial.remainingOperationIds,['duplicate-range']);assert.ok(s.surface.nodes.includes(pin));
+ const end=s.seq;assert.equal((await api.compactWithSummary(deps,s,authored)).receipt.compactionId,partial.outcomes[0].receipt.compactionId);
+ for(const other of [{...authored,autoDraft:true},{...authored,summary:{summary:'changed'}}])await assert.rejects(api.compactWithSummary(deps,s,other),{code:'OPERATION_CONFLICT'});
+ assert.equal(s.seq,end);
+});
+test('open-turn pre-step: committed Forge closure folds, unknown leaves originals',async()=>{
+ const {attachLiveFold,resolveLiveFoldOptions}=await import('./dist/index.mjs');const {Session}=await seam('dsh-session'),llm=await seam('dsh-llm');
+ for(const status of ['unknown','committed']){
+ const s=new Session(`closure-${status}`),hooks=new Map();let flushed=0,next=0;
+ attachLiveFold({on:(k,v)=>hooks.set(k,v)},resolveLiveFoldOptions({enabled:true,mode:'commit',logPath:join(testLogs,'pre-step.jsonl'),minBellyTokens:1},''),{sessions:{flush:async()=>{flushed++;return true}}});
+ const add=(type,data,surface=false)=>{const e=s.append(type,data,surface?{surfaceOp:'append'}:{});hooks.get('session/event')(s,e);return e.seq};
+ add('turn/start',{turn:1});add('step/start',{turn:1,step:1});const u=add('user/message',llm.createUserMessage({source:{kind:'user'},content:[{type:'text',text:'keep user'}]}),true);
+ const args=JSON.stringify({command:'TaskAction',taskAction:'complete',taskId:17,projectId:'p'}),spec={type:'tool-call',id:'close',name:'project_forge',arguments:args};
+ add('assistant/message',{turn:1,step:1,message:{...llm.createAssistantMessage({content:[spec]}),source:{kind:'model',provider:'fixture',model:'offline'}},stream:[],usage:{inputTokens:1,outputTokens:1,totalTokens:2,cacheReadTokens:0}},true);
+ add('tool/call',{turn:1,step:1,callId:'close',name:spec.name,arguments:args});const body='history '.repeat(500)+'\n操作回执：66666666-6666-4666-8666-666666666666 · '+status;
+ const r=add('tool/result',{turn:1,step:1,message:llm.createToolResultMessage({callId:'close',content:[{type:'text',text:body}],isError:false})},true);add('step/end',{turn:1,step:1});
+ await hooks.get('agent/pre-step')({agent:{session:s},signal:new AbortController().signal},()=>++next);
+ assert.equal(next,1);assert.equal(flushed,status==='committed'?1:0);assert.equal(s.surface.nodes.includes(r),status==='unknown');assert.ok(s.surface.nodes.includes(u));assert.equal(s.eventAt(r).data.message.content[0].text,body);
+ }
+});
+test('panel objectives follow latest durable task mirror, not stale display statuses',async()=>{
+ const {Session}=await seam('dsh-session'),{createPanelService}=await import('./dist/index.mjs');const s=new Session('objective-mirror'),h=createPanelService().handle(s);
+ const write=statuses=>s.append('todo/write',{forge:true,todos:statuses.map((_,i)=>({content:`#${i+1} task-${i+1}`,status:'in_progress'})),forgeTasks:statuses.map((status,i)=>({seq:i+1,id:101+i,status}))});
+ write(['doing','doing','doing','doing']);assert.deepEqual(h.status().openObjectives.activeTodos.map(t=>t.taskId),[101,102,103,104]);
+ write(['done','cancelled','skipped','paused']);const end=h.status().openObjectives;assert.deepEqual(end.activeTodos,[{text:'#4 task-4',status:'paused',taskId:104}]);assert.doesNotMatch(end.headline,/task-[123]/);
+ const restored=new Session(s.id,JSON.parse(JSON.stringify(s.snapshotEvents())),s.header);assert.deepEqual(createPanelService().handle(restored).status().openObjectives,end);
+});
+const seam=n=>import('./kernel-session-compat.mjs').then(m=>m.loadKernelModule(n));
+test('real Session: T1 durable → V4 restore → replay → T2 → original source',async()=>{
+ const {Session,KNOWN_SESSION_EVENT_TYPES}=await seam('dsh-session');
+ const llm=await seam('dsh-llm');
+ const {restoreReleasedV4Artifact,releasedV4SessionFormatCodec:codec}=await seam('dsh-session-format-v3-to-v4');
+ const dir=await mkdtemp(join(tmpdir(),'forge-v2-'));const file=join(dir,'session.json');
+ try{
+ let s=new Session('isolated-v2');const header=s.header;
+ const flush=async(session)=>{const events=session.snapshotEvents();for(const e of events)codec.encodeEvent(e);await writeFile(file,JSON.stringify({header:{version:4,id:session.id,createdAt:header.createdAt,isSeeded:false,delegationDepth:0},events,inheritedEventCount:0}));return true;};
+ const restore=async()=>new Session(s.id,restoreReleasedV4Artifact(JSON.parse(await readFile(file,'utf8')),KNOWN_SESSION_EVENT_TYPES).events,header);
+ s.append('turn/start',{turn:1});s.append('step/start',{turn:1,step:1});
+ const add=(text,kind)=>s.append('user/message',llm.createUserMessage({content:[{type:'text',text}],source:{kind}}),{surfaceOp:'append'}).seq;
+ const u=add('V1 不动','user'),a=add('old tool snapshot '.repeat(500),'runtime-context'),b=add('second old snapshot '.repeat(500),'runtime-context'),z=add('keep recent','user');
+ s.append('step/end',{turn:1,step:1});s.append('turn/end',{turn:1,reason:{kind:'completed'}});
+ const opts={operationId:'first',tier:'T1',seqs:[u,a],count:c=>JSON.stringify(c).length};
+ const beforeProtected=s.seq;await assert.rejects(prepare(s,{...opts,seqs:[b,z]}),{code:'PROTECTED_RANGE'});assert.equal(s.seq,beforeProtected);assert.ok(s.surface.nodes.includes(z));
+ const p=await prepare(s,opts);
+ // Separate restored session: persist the V1 ledger shape, then admit it via V2 T2.
+ const legacy=new Session(s.id,JSON.parse(JSON.stringify(s.snapshotEvents())),header);
+ const oldText='历史结论：磁盘已验证；GUI 未重启。';
+ const oldRequest={...p,request:{...p.request,summaryText:oldText,summary:[{type:'text',text:oldText}],metadata:{summaryBlock:{schemaVersion:1,summary:oldText,openIssues:['GUI 未重启'],requirements:[],decisions:[],taskRefs:[],evidenceRefs:[],sourceRefs:[],hardTokens:[{label:'hex64',value:'b'.repeat(64)}]}}}};
+ assert.equal((await submit(legacy,oldRequest,{flush})).status,'committed');
+ const branch=new Session(legacy.id,JSON.parse(JSON.stringify(legacy.snapshotEvents())),header);for(let i=0;i<8;i++)branch.append('user/message',llm.createUserMessage({source:{kind:'runtime-context'},content:[{type:'text',text:'recent'}]}),{surfaceOp:'append'});
+ const api=await import('./dist/index.mjs'),candidate=api.listCandidates(branch).candidates[0];assert.equal(candidate.containsPriorSummary,true);const params=api.resolveCompactParams(branch,{operationId:'authored-legacy',candidateId:candidate.candidateId,summary:{summary:'承接旧记录。'}});
+ const migratedManual=await api.compactWithSummary({sessions:{flush},writeRegion:(ss,span,x,sig)=>api.writeRegionDirectly(ss,{...x,text:x.summary[0].text,start:span.start,end:span.end,shadowedSeqs:span.sourceSeqs,shadowedTokenCount:2000},sig)},branch,params);
+ function inheritedV1(session,id){const meta=api.readCompressionReceipt(session,id).metadata;assert.ok(meta.v2);assert.equal(meta.summaryBlock,undefined);assert.equal(meta.inheritedBlockSeqs.length,1);const original=api.readCompressionReceipt(session,opts.operationId);assert.equal(original.summarySeq,meta.inheritedBlockSeqs[0]);return original.metadata.summaryBlock;}
+ assert.equal(migratedManual.receipt.status,'committed');assert.deepEqual(inheritedV1(branch,params.operationId).hardTokens,[{label:'hex64',value:'b'.repeat(64)}]);
+ const migrated=await prepare(legacy,{operationId:'migrate',tier:'T2',count:opts.count});
+ assert.ok(migrated.request.summaryText.includes(oldText));assert.match(migrated.request.summaryText,/V1 历史记录 sb:\d+/);assert.deepEqual(migrated.request.metadata.v2.facts.items,[]);
+ assert.equal((await submit(legacy,migrated,{flush})).status,'committed');
+ const third=await restore();const extra=(kind,text)=>third.append('user/message',llm.createUserMessage({source:{kind},content:[{type:'text',text}]}),{surfaceOp:'append'});
+ extra('runtime-context','discardable output '.repeat(1000));extra('user','new request');for(let i=0;i<8;i++)extra('runtime-context','retain');
+ const cc=api.listCandidates(third).candidates.find(c=>c.containsPriorSummary);assert.ok(cc);const cp=api.resolveCompactParams(third,{operationId:'third-generation',candidateId:cc.candidateId,summary:{summary:'保留用户约束与既有记录。',requirements:[{origin:'user',text:'keep recent',sourceRefs:[z]}]}});
+ const thirdReceipt=await api.compactWithSummary({sessions:{flush},writeRegion:(ss,span,x,sig)=>api.writeRegionDirectly(ss,{...x,text:x.summary[0].text,start:span.start,end:span.end,shadowedSeqs:span.sourceSeqs,shadowedTokenCount:2000},sig)},third,cp);assert.equal(thirdReceipt.receipt.status,'committed');const persisted=inheritedV1(await restore(),cp.operationId);assert.deepEqual(persisted.hardTokens,[{label:'hex64',value:'b'.repeat(64)}]);assert.ok(persisted.openIssues.includes('GUI 未重启'));
+ const first=await submit(s,p,{flush});assert.equal(first.status,'committed',JSON.stringify(first));
+ s=await restore();const checkpoint=s.surface.nodes[0];assert.deepEqual(s.surface.nodes,[checkpoint,b,z]);const before=s.seq;
+ assert.equal((await submit(s,p,{flush})).compactionId,first.compactionId);assert.equal(s.seq,before);
+ const p2=await prepare(s,{operationId:'second',tier:'T2',count:opts.count});assert.deepEqual(p2.request.candidate.sourceSeqs,[checkpoint,b]);assert.ok(p2.request.metadata.v2.facts.items.some(x=>x.kind==='user'&&x.seq===u));
+ assert.equal((await submit(s,p2,{flush})).status,'committed');s=await restore();assert.equal(s.surface.nodes.length,2);assert.equal(s.surface.nodes[1],z);assert.equal(s.eventAt(b).data.content[0].text,'second old snapshot '.repeat(500));assert.match(s.deriveMessages()[0].content[0].text,/V1 不动/);
+ const {execFileSync}=await import('node:child_process');
+ const child=`import fs from 'node:fs';import assert from 'node:assert/strict';import {join} from 'node:path';import {pathToFileURL} from 'node:url';const load=n=>import(pathToFileURL(join(process.env.DSH_KERNEL_ROOT,'node_modules/@deepseek-ai',n,'lib/index.js')).href);const {Session,KNOWN_SESSION_EVENT_TYPES}=await (await import(pathToFileURL(join(process.cwd(),'kernel-session-compat.mjs')).href)).loadKernelModule('dsh-session');const {restoreReleasedV4Artifact}=await load('dsh-session-format-v3-to-v4');const disk=JSON.parse(fs.readFileSync(process.argv[1],'utf8'));const checked=restoreReleasedV4Artifact(disk,KNOWN_SESSION_EVENT_TYPES);const session=new Session(disk.header.id,checked.events,disk.header);assert.match(session.deriveMessages()[0].content[0].text,/V1 不动/);assert.equal(session.eventAt(Number(process.argv[2])).data.content[0].text,'second old snapshot '.repeat(500));`;
+ execFileSync(process.execPath,['--input-type=module','-e',child,file,String(b)],{stdio:'inherit'});
+ }finally{await rm(dir,{recursive:true,force:true})}
+});

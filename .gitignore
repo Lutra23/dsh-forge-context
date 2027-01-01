@@ -1,0 +1,8 @@
+node_modules/
+*.log
+*.bak
+*.bak-*
+*.orig-*
+.test-tmp/
+.DS_Store
+*.tgz

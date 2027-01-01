@@ -1,5 +1,11 @@
 @dsh-external/dsh-forge-context
 
-This product includes software developed as a local DSH plugin.
-Kernel interfaces consumed via peerDependencies are supplied by the DSH host
-(0.2.0-rc.2, app.asar). Upstream provenance: docs/upstream-provenance.md.
+Copyright (c) 2026 Lutra23. Licensed under the MIT License (see LICENSE).
+
+This package is an independent implementation of agent-authored context
+compaction for DSH. It integrates with the DSH host through peerDependencies
+(@deepseek-ai/dsh-compaction-basic, @deepseek-ai/dsh-llm), which are supplied
+by the installed DSH runtime and are not bundled here.
+
+The optional diary reminder integration detects host tools named
+dailynote_read / dailynote_write and is inert when those tools are absent.

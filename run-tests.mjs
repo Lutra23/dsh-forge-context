@@ -1,0 +1,10 @@
+import {readdirSync,existsSync} from 'node:fs';
+import {spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+const cwd=fileURLToPath(new URL('.',import.meta.url)),strict=process.env.STRICT==='1';
+const bin=strict?process.env.DSH_TEST_NODE:process.execPath;
+if(strict&&(!bin||!existsSync(bin)||!process.env.DSH_KERNEL_ROOT||!existsSync(process.env.DSH_KERNEL_ROOT)))throw new Error('STRICT needs installed DSH_TEST_NODE and DSH_KERNEL_ROOT');
+const files=readdirSync(cwd).filter(f=>f.endsWith('.test.mjs')&&(strict||!(f==='host.test.mjs'||f.endsWith('.host.test.mjs')))).sort();
+if(!files.length)throw new Error('No tests found');
+const res=spawnSync(bin,['--test',...files],{cwd,stdio:'inherit',env:strict?{...process.env,ELECTRON_RUN_AS_NODE:'1'}:process.env});
+if(res.error)throw res.error;process.exitCode=res.status??1;
